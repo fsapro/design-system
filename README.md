@@ -42,7 +42,7 @@ import "@fsapro/forma/forma.js"; // côté navigateur uniquement
 
 Polices : Archivo (variable, axe de largeur) et IBM Plex Mono, libres (OFL). Le lien Google Fonts ci-dessus est le plus simple ; une app peut aussi auto-héberger les fichiers. Sans elles, la pile retombe sur la police système.
 
-Teinte : `data-forma-app` sur `<html>` (ou un sous-arbre) ; sans attribut, `signal` (orange). Les graphes la reprennent.
+Teinte : `data-forma-app` sur `<html>` (ou un sous-arbre) ; sans attribut, `signal` (orange). Les graphes reprennent la teinte posée sur `<html>` ; dans un sous-arbre d'une autre teinte, passez-la explicitement : `formaTheme({ app: "cobalt" })`.
 
 Thème : sans attribut, il suit `prefers-color-scheme` ; `data-forma-theme="dark"` ou `"light"` le force, sur `<html>` ou sur un sous-arbre. Un bouton `data-fx-theme-toggle` bascule et mémorise.
 

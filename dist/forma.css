@@ -1195,7 +1195,7 @@ dialog.fx-modal::backdrop, dialog.fx-drawer::backdrop { background: var(--forma-
 /* Petits écrans : une table défile dans sa carte (sous 1024 px seulement : au-delà, rien ne rogne
    les menus de ligne ni les contours de focus), des segments défilent sur une ligne. */
 .fx-card:has(> .fx-table) { position: relative; }
-@media (max-width: 1023px) { .fx-card:has(> .fx-table) { overflow-x: auto; } }
+@media (max-width: 1023.98px) { .fx-card:has(> .fx-table) { overflow-x: auto; } }
 .fx-segments { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .fx-segment { flex: none; }
 .fx-page-head__actions { flex-wrap: wrap; min-width: 0; max-width: 100%; }

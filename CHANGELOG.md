@@ -19,6 +19,7 @@ Forma 2, direction « instrument de bord » (avenant PRD v1.4, décision D10 pro
 - **Formes** : rayons 4 px (contrôles) et 6 px (surfaces) au lieu de 8 / 12 ; badges à angles francs ; cartes sans ombre (`elevation.1: none`), séparées par des filets ; en-têtes de table en capitales espacées.
 - **Chiffre clé** `.fx-kpi` : sous un filet d'encre, valeur en `type.figure`.
 - **Échelle séquentielle** : rampe d'encre neutre au lieu d'une rampe teintée.
+- **Valeur lue des variables d'action** : `getComputedStyle(el).getPropertyValue('--forma-color-action')` (et `-hover`, `-quiet`, `on-action`) renvoie désormais la couleur entourée d'espaces. `color`, `background` et `color-mix()` n'en sont pas affectés ; un code qui compare la chaîne ou lui accole un suffixe doit faire `.trim()`, ou lire `@fsapro/forma` (tokens JS).
 - **Thème ECharts** : la première série et l'action suivent la teinte de l'app (`formaTheme({ app })` ou `<html data-forma-app>`) ; les catégorielles trop proches de la teinte (ΔE < 25) sont retirées de la série de couleurs.
 
 ### Ajouté
