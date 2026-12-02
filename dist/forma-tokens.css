@@ -1,30 +1,31 @@
-/*! Forma by FSA v1.0.0 — design system du lab.
+/*! Forma by FSA v2.0.0 — design system du lab.
  *  Généré depuis tokens/forma.tokens.json — ne pas éditer à la main.
  *  Thème clair par défaut ; sombre selon le système, ou forcé par data-forma-theme="dark" | "light".
  */
 
 :root,
 [data-forma-theme='light'] {
-  --forma-color-bg: #f6f6f3;
+  --forma-color-bg: #f3f3f1;
   --forma-color-surface: #ffffff;
-  --forma-color-surface-sunken: #efefec;
-  --forma-color-surface-hover: #efefec;
-  --forma-color-border: #e1e1dc;
-  --forma-color-border-subtle: #efefec;
-  --forma-color-text: #292926;
-  --forma-color-text-muted: #575751;
-  --forma-color-text-faint: #6d6d65;
-  --forma-color-action: #2d6296;
-  --forma-color-action-hover: #24507c;
-  --forma-color-action-quiet: #e7eef5;
+  --forma-color-surface-sunken: #ebebe8;
+  --forma-color-surface-hover: #ebebe8;
+  --forma-color-border: #cfcfca;
+  --forma-color-border-subtle: #e6e6e2;
+  --forma-color-border-control: #86867f;
+  --forma-color-text: #121211;
+  --forma-color-text-muted: #4a4a46;
+  --forma-color-text-faint: #63635e;
+  --forma-color-action: #bb3909;
+  --forma-color-action-hover: #a33107;
+  --forma-color-action-quiet: #fbe9e1;
   --forma-color-on-action: #ffffff;
   --forma-color-on-danger: #ffffff;
-  --forma-color-success: #396e44;
-  --forma-color-warning: #7e5b0f;
-  --forma-color-danger: #a83a2c;
-  --forma-color-info: #2d6296;
-  --forma-color-offline: #8a8a82;
-  --forma-color-scrim: rgba(20, 20, 18, 0.28);
+  --forma-color-success: #2f6b3c;
+  --forma-color-warning: #8a5a00;
+  --forma-color-danger: #b3243a;
+  --forma-color-info: #285fa3;
+  --forma-color-offline: #8a8a84;
+  --forma-color-scrim: rgba(12, 13, 14, 0.36);
   --forma-color-viz-cat-1: #ff7420;
   --forma-color-viz-cat-2: #008684;
   --forma-color-viz-cat-3: #bcca25;
@@ -37,16 +38,18 @@
   --forma-color-viz-cat-10: #a5b2aa;
   --forma-color-viz-cat-11: #7391c8;
   --forma-color-viz-cat-12: #9c4c8d;
-  --forma-color-viz-seq-1: #e7eef5;
-  --forma-color-viz-seq-2: #a9c3da;
-  --forma-color-viz-seq-3: #5b89ad;
-  --forma-color-viz-seq-4: #2d6296;
-  --forma-color-viz-seq-5: #1a3b5c;
-  --forma-color-viz-seq-6: #13273d;
-  --forma-color-viz-seq-7: #0c1f33;
-  --forma-font-sans: 'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif;
+  --forma-color-viz-seq-1: #ebebe8;
+  --forma-color-viz-seq-2: #cdcdc8;
+  --forma-color-viz-seq-3: #a3a39d;
+  --forma-color-viz-seq-4: #77776f;
+  --forma-color-viz-seq-5: #4d4d48;
+  --forma-color-viz-seq-6: #2b2b28;
+  --forma-color-viz-seq-7: #121211;
+  --forma-font-sans: Archivo, system-ui, 'Segoe UI', sans-serif;
   --forma-font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
-  --forma-font-num: 'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif;
+  --forma-font-num: Archivo, system-ui, 'Segoe UI', sans-serif;
+  --forma-font-display: Archivo, system-ui, 'Segoe UI', sans-serif;
+  --forma-font-display-stretch: 75%;
   --forma-space-1: 4px;
   --forma-space-2: 8px;
   --forma-space-3: 12px;
@@ -54,8 +57,8 @@
   --forma-space-6: 24px;
   --forma-space-8: 32px;
   --forma-space-12: 48px;
-  --forma-radius-control: 8px;
-  --forma-radius-surface: 12px;
+  --forma-radius-control: 4px;
+  --forma-radius-surface: 6px;
   --forma-radius-pill: 999px;
   --forma-size-control: 36px;
   --forma-motion-fast: 120ms;
@@ -64,24 +67,29 @@
   --forma-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --forma-easing-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
   --forma-elevation-0: none;
-  --forma-elevation-1: 0 1px 2px rgba(22,22,20,.06), 0 2px 8px -2px rgba(22,22,20,.06);
+  --forma-elevation-1: none;
   --forma-elevation-2: 0 4px 10px -2px rgba(22,22,20,.10), 0 12px 28px -8px rgba(22,22,20,.14);
   --forma-elevation-3: 0 12px 24px -6px rgba(22,22,20,.18), 0 32px 64px -16px rgba(22,22,20,.26);
-  --forma-type-2xl-family: var(--forma-font-sans);
-  --forma-type-2xl-size: 31px;
-  --forma-type-2xl-line: 1.15;
-  --forma-type-2xl-weight: 600;
-  --forma-type-2xl-tracking: -0.02em;
-  --forma-type-xl-family: var(--forma-font-sans);
-  --forma-type-xl-size: 25px;
-  --forma-type-xl-line: 1.2;
-  --forma-type-xl-weight: 600;
-  --forma-type-xl-tracking: -0.015em;
+  --forma-type-figure-family: var(--forma-font-display);
+  --forma-type-figure-size: 44px;
+  --forma-type-figure-line: 1;
+  --forma-type-figure-weight: 700;
+  --forma-type-figure-tracking: -0.01em;
+  --forma-type-2xl-family: var(--forma-font-display);
+  --forma-type-2xl-size: 40px;
+  --forma-type-2xl-line: 1.05;
+  --forma-type-2xl-weight: 700;
+  --forma-type-2xl-tracking: -0.01em;
+  --forma-type-xl-family: var(--forma-font-display);
+  --forma-type-xl-size: 30px;
+  --forma-type-xl-line: 1.1;
+  --forma-type-xl-weight: 700;
+  --forma-type-xl-tracking: -0.005em;
   --forma-type-lg-family: var(--forma-font-sans);
-  --forma-type-lg-size: 20px;
+  --forma-type-lg-size: 19px;
   --forma-type-lg-line: 1.25;
-  --forma-type-lg-weight: 600;
-  --forma-type-lg-tracking: -0.015em;
+  --forma-type-lg-weight: 650;
+  --forma-type-lg-tracking: -0.01em;
   --forma-type-base-family: var(--forma-font-sans);
   --forma-type-base-size: 15px;
   --forma-type-base-line: 1.5;
@@ -93,7 +101,7 @@
   --forma-type-sm-weight: 400;
   --forma-type-sm-tracking: 0;
   --forma-type-xs-family: var(--forma-font-sans);
-  --forma-type-xs-size: 11.5px;
+  --forma-type-xs-size: 12px;
   --forma-type-xs-line: 1.45;
   --forma-type-xs-weight: 400;
   --forma-type-xs-tracking: 0;
@@ -105,66 +113,193 @@
 }
 
 [data-forma-theme='dark'] {
-  --forma-color-bg: #111110;
-  --forma-color-surface: #1f1f1c;
-  --forma-color-surface-sunken: #292926;
-  --forma-color-surface-hover: #32322e;
-  --forma-color-border: #4a4a43;
-  --forma-color-border-subtle: #31312d;
-  --forma-color-text: #e4e4de;
-  --forma-color-text-muted: #b4b4ac;
-  --forma-color-text-faint: #9a9a92;
-  --forma-color-action: #5e96cc;
-  --forma-color-action-hover: #7aabd8;
-  --forma-color-action-quiet: #1c2c3d;
-  --forma-color-on-action: #0f1b26;
-  --forma-color-on-danger: #20100c;
-  --forma-color-success: #6ca679;
-  --forma-color-warning: #cfa63e;
-  --forma-color-danger: #dc7b6e;
-  --forma-color-info: #629ad0;
-  --forma-color-offline: #7c7c75;
-  --forma-color-scrim: rgba(0, 0, 0, 0.5);
-  --forma-elevation-1: 0 1px 2px rgba(0,0,0,.4), 0 2px 8px -2px rgba(0,0,0,.45);
+  --forma-color-bg: #0c0d0e;
+  --forma-color-surface: #161719;
+  --forma-color-surface-sunken: #1f2023;
+  --forma-color-surface-hover: #232427;
+  --forma-color-border: #3d3f43;
+  --forma-color-border-subtle: #2a2b2e;
+  --forma-color-border-control: #75777c;
+  --forma-color-text: #ededeb;
+  --forma-color-text-muted: #b5b5b0;
+  --forma-color-text-faint: #96968f;
+  --forma-color-action: #ff7d45;
+  --forma-color-action-hover: #ff9b6e;
+  --forma-color-action-quiet: #3a1d10;
+  --forma-color-on-action: #1a0b04;
+  --forma-color-on-danger: #1f0609;
+  --forma-color-success: #6cbf7d;
+  --forma-color-warning: #e0b04a;
+  --forma-color-danger: #f07a85;
+  --forma-color-info: #7fb0f0;
+  --forma-color-offline: #7c7c76;
+  --forma-color-scrim: rgba(0, 0, 0, 0.6);
+  --forma-elevation-1: none;
   --forma-elevation-2: 0 4px 10px -2px rgba(0,0,0,.45), 0 12px 28px -8px rgba(0,0,0,.55);
   --forma-elevation-3: 0 12px 24px -6px rgba(0,0,0,.55), 0 32px 64px -16px rgba(0,0,0,.7);
-  --forma-color-viz-seq-1: #34342f;
-  --forma-color-viz-seq-2: #264a70;
-  --forma-color-viz-seq-3: #3a73ab;
-  --forma-color-viz-seq-4: #6aa1d6;
-  --forma-color-viz-seq-5: #b3d0ec;
+  --forma-color-viz-seq-1: #26272a;
+  --forma-color-viz-seq-2: #46484c;
+  --forma-color-viz-seq-3: #76787c;
+  --forma-color-viz-seq-4: #adaeb1;
+  --forma-color-viz-seq-5: #ededeb;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-forma-theme]) {
-    --forma-color-bg: #111110;
-    --forma-color-surface: #1f1f1c;
-    --forma-color-surface-sunken: #292926;
-    --forma-color-surface-hover: #32322e;
-    --forma-color-border: #4a4a43;
-    --forma-color-border-subtle: #31312d;
-    --forma-color-text: #e4e4de;
-    --forma-color-text-muted: #b4b4ac;
-    --forma-color-text-faint: #9a9a92;
-    --forma-color-action: #5e96cc;
-    --forma-color-action-hover: #7aabd8;
-    --forma-color-action-quiet: #1c2c3d;
-    --forma-color-on-action: #0f1b26;
-    --forma-color-on-danger: #20100c;
-    --forma-color-success: #6ca679;
-    --forma-color-warning: #cfa63e;
-    --forma-color-danger: #dc7b6e;
-    --forma-color-info: #629ad0;
-    --forma-color-offline: #7c7c75;
-    --forma-color-scrim: rgba(0, 0, 0, 0.5);
-    --forma-elevation-1: 0 1px 2px rgba(0,0,0,.4), 0 2px 8px -2px rgba(0,0,0,.45);
+    --forma-color-bg: #0c0d0e;
+    --forma-color-surface: #161719;
+    --forma-color-surface-sunken: #1f2023;
+    --forma-color-surface-hover: #232427;
+    --forma-color-border: #3d3f43;
+    --forma-color-border-subtle: #2a2b2e;
+    --forma-color-border-control: #75777c;
+    --forma-color-text: #ededeb;
+    --forma-color-text-muted: #b5b5b0;
+    --forma-color-text-faint: #96968f;
+    --forma-color-action: #ff7d45;
+    --forma-color-action-hover: #ff9b6e;
+    --forma-color-action-quiet: #3a1d10;
+    --forma-color-on-action: #1a0b04;
+    --forma-color-on-danger: #1f0609;
+    --forma-color-success: #6cbf7d;
+    --forma-color-warning: #e0b04a;
+    --forma-color-danger: #f07a85;
+    --forma-color-info: #7fb0f0;
+    --forma-color-offline: #7c7c76;
+    --forma-color-scrim: rgba(0, 0, 0, 0.6);
+    --forma-elevation-1: none;
     --forma-elevation-2: 0 4px 10px -2px rgba(0,0,0,.45), 0 12px 28px -8px rgba(0,0,0,.55);
     --forma-elevation-3: 0 12px 24px -6px rgba(0,0,0,.55), 0 32px 64px -16px rgba(0,0,0,.7);
-    --forma-color-viz-seq-1: #34342f;
-    --forma-color-viz-seq-2: #264a70;
-    --forma-color-viz-seq-3: #3a73ab;
-    --forma-color-viz-seq-4: #6aa1d6;
-    --forma-color-viz-seq-5: #b3d0ec;
+    --forma-color-viz-seq-1: #26272a;
+    --forma-color-viz-seq-2: #46484c;
+    --forma-color-viz-seq-3: #76787c;
+    --forma-color-viz-seq-4: #adaeb1;
+    --forma-color-viz-seq-5: #ededeb;
+}
+}
+
+[data-forma-app='signal'] {
+  --forma-color-action: #bb3909;
+  --forma-color-action-hover: #a33107;
+  --forma-color-action-quiet: #fbe9e1;
+  --forma-color-on-action: #ffffff;
+}
+
+[data-forma-theme='dark'][data-forma-app='signal'],
+[data-forma-theme='dark'] [data-forma-app='signal'] {
+  --forma-color-action: #ff7d45;
+  --forma-color-action-hover: #ff9b6e;
+  --forma-color-action-quiet: #3a1d10;
+  --forma-color-on-action: #1a0b04;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-forma-theme])[data-forma-app='signal'],
+  :root:not([data-forma-theme]) [data-forma-app='signal'] {
+    --forma-color-action: #ff7d45;
+    --forma-color-action-hover: #ff9b6e;
+    --forma-color-action-quiet: #3a1d10;
+    --forma-color-on-action: #1a0b04;
+}
+}
+
+[data-forma-app='cobalt'] {
+  --forma-color-action: #1f4fd1;
+  --forma-color-action-hover: #183fa8;
+  --forma-color-action-quiet: #e5ecfc;
+  --forma-color-on-action: #ffffff;
+}
+
+[data-forma-theme='dark'][data-forma-app='cobalt'],
+[data-forma-theme='dark'] [data-forma-app='cobalt'] {
+  --forma-color-action: #7d9dff;
+  --forma-color-action-hover: #9cb5ff;
+  --forma-color-action-quiet: #17213f;
+  --forma-color-on-action: #0a1024;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-forma-theme])[data-forma-app='cobalt'],
+  :root:not([data-forma-theme]) [data-forma-app='cobalt'] {
+    --forma-color-action: #7d9dff;
+    --forma-color-action-hover: #9cb5ff;
+    --forma-color-action-quiet: #17213f;
+    --forma-color-on-action: #0a1024;
+}
+}
+
+[data-forma-app='violet'] {
+  --forma-color-action: #6b3fc4;
+  --forma-color-action-hover: #56319f;
+  --forma-color-action-quiet: #efe9fb;
+  --forma-color-on-action: #ffffff;
+}
+
+[data-forma-theme='dark'][data-forma-app='violet'],
+[data-forma-theme='dark'] [data-forma-app='violet'] {
+  --forma-color-action: #b393ff;
+  --forma-color-action-hover: #c7afff;
+  --forma-color-action-quiet: #261b3f;
+  --forma-color-on-action: #140b26;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-forma-theme])[data-forma-app='violet'],
+  :root:not([data-forma-theme]) [data-forma-app='violet'] {
+    --forma-color-action: #b393ff;
+    --forma-color-action-hover: #c7afff;
+    --forma-color-action-quiet: #261b3f;
+    --forma-color-on-action: #140b26;
+}
+}
+
+[data-forma-app='petrole'] {
+  --forma-color-action: #0d6b72;
+  --forma-color-action-hover: #0a565c;
+  --forma-color-action-quiet: #e0f0f1;
+  --forma-color-on-action: #ffffff;
+}
+
+[data-forma-theme='dark'][data-forma-app='petrole'],
+[data-forma-theme='dark'] [data-forma-app='petrole'] {
+  --forma-color-action: #4fc3c9;
+  --forma-color-action-hover: #78d4d8;
+  --forma-color-action-quiet: #0f2c2e;
+  --forma-color-on-action: #021516;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-forma-theme])[data-forma-app='petrole'],
+  :root:not([data-forma-theme]) [data-forma-app='petrole'] {
+    --forma-color-action: #4fc3c9;
+    --forma-color-action-hover: #78d4d8;
+    --forma-color-action-quiet: #0f2c2e;
+    --forma-color-on-action: #021516;
+}
+}
+
+[data-forma-app='graphite'] {
+  --forma-color-action: #2b2b29;
+  --forma-color-action-hover: #000000;
+  --forma-color-action-quiet: #e6e6e2;
+  --forma-color-on-action: #ffffff;
+}
+
+[data-forma-theme='dark'][data-forma-app='graphite'],
+[data-forma-theme='dark'] [data-forma-app='graphite'] {
+  --forma-color-action: #ededeb;
+  --forma-color-action-hover: #ffffff;
+  --forma-color-action-quiet: #2a2b2e;
+  --forma-color-on-action: #0c0d0e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-forma-theme])[data-forma-app='graphite'],
+  :root:not([data-forma-theme]) [data-forma-app='graphite'] {
+    --forma-color-action: #ededeb;
+    --forma-color-action-hover: #ffffff;
+    --forma-color-action-quiet: #2a2b2e;
+    --forma-color-on-action: #0c0d0e;
 }
 }
 

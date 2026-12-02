@@ -833,3 +833,109 @@ dialog.fx-modal::backdrop, dialog.fx-drawer::backdrop { background: var(--forma-
 .fx-toast { border-left-width: 1px; border-radius: var(--forma-radius-surface); }
 .fx-skeleton { border-radius: 6px; }
 .fx-nav__item[aria-current="page"] { color: var(--forma-color-action); font-weight: 600; }
+
+/* =====================================================================
+ *  Forma 2 — instrument de bord.
+ *  Filets plutôt qu'ombres, titres et chiffres en Archivo condensé, une teinte
+ *  par app (data-forma-app). Placé en dernier : précise les formes ci-dessus.
+ * ===================================================================== */
+
+/* Surfaces du navigateur : elles portent aussi le système. */
+.fx-root { accent-color: var(--forma-color-action); caret-color: var(--forma-color-action); scrollbar-color: var(--forma-color-border) transparent; font-optical-sizing: auto; }
+.fx-root ::selection { background: var(--forma-color-action-quiet); color: var(--forma-color-text); }
+.fx-root a { text-underline-offset: 3px; }
+
+/* Typographie d'instrument : titres et lectures en condensé, le texte reste en largeur normale. */
+.fx-title-xl,
+.fx-page-head__title,
+.fx-auth__title,
+.fx-shell__name,
+.fx-modal__title,
+.fx-empty__title { font-family: var(--forma-font-display); font-stretch: var(--forma-font-display-stretch); font-weight: 700; letter-spacing: 0; text-wrap: balance; }
+.fx-page-head__title { font-size: var(--forma-type-2xl-size); line-height: var(--forma-type-2xl-line); letter-spacing: var(--forma-type-2xl-tracking); }
+.fx-title-lg { text-wrap: balance; }
+.fx-shell__name { font-size: 20px; }
+.fx-modal__title { font-size: 22px; }
+.fx-empty__title { font-size: 22px; }
+.fx-num { font-feature-settings: "tnum" 1; }
+
+/* Contrôles : bord à 3:1, angles nets. */
+.fx-input, .fx-select, .fx-textarea, .fx-check { border-color: var(--forma-color-border-control); }
+.fx-switch { box-shadow: inset 0 0 0 1px var(--forma-color-border-control); }
+.fx-switch:checked { box-shadow: none; }
+.fx-btn { border-color: var(--forma-color-border-control); font-weight: 600; }
+.fx-btn--primary, .fx-btn--danger { border-color: transparent; }
+.fx-btn--ghost { border-color: transparent; font-weight: 500; }
+
+/* Badges et pastilles : étiquettes d'instrument, pas des pilules. */
+.fx-badge { height: 22px; padding: 0 8px; border-radius: 3px; font-size: 12px; font-weight: 600; }
+.fx-chip { border-radius: var(--forma-radius-control); }
+.fx-segments { border-radius: var(--forma-radius-control); padding: 2px; }
+.fx-segment { border-radius: 3px; }
+.fx-segment[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--forma-color-border-control); }
+
+/* Navigation : l'élément actif porte la teinte de l'app. */
+.fx-shell .fx-nav__item { border-radius: var(--forma-radius-control); }
+.fx-shell[data-collapsed] .fx-nav__item { width: 48px; }
+.fx-nav__item[aria-current="page"] { background: var(--forma-color-action-quiet); color: var(--forma-color-action); }
+
+/* Coque : un filet sous la barre, le monogramme en teinte d'app. */
+.fx-shell__top { border-bottom: 1px solid var(--forma-color-border); }
+.fx-shell__side { border-right: 1px solid var(--forma-color-border-subtle); }
+.fx-shell__logo { border-radius: var(--forma-radius-control); font-family: var(--forma-font-display); font-stretch: var(--forma-font-display-stretch); font-size: 15px; letter-spacing: 0; }
+.fx-shell__search { border-radius: var(--forma-radius-control); }
+
+/* Cartes : un filet suffit ; l'en-tête est une ligne de relevé. */
+.fx-card { box-shadow: none; }
+.fx-card__head { padding: 12px 16px; border-bottom: 1px solid var(--forma-color-border-subtle); font-size: 13px; font-weight: 650; }
+.fx-card__body { padding: 16px; }
+.fx-modal { border-radius: var(--forma-radius-surface); }
+.fx-menu, .fx-popover, .fx-toast { border-radius: var(--forma-radius-surface); }
+
+/* Tables : en-têtes en libellé d'instrument, chiffres alignés. */
+.fx-table th { font-size: 11.5px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--forma-color-text-faint); border-bottom-color: var(--forma-color-border); }
+.fx-table td { border-bottom-color: var(--forma-color-border-subtle); }
+
+/* Chiffre clé : une lecture, pas une carte. Filet d'encre au-dessus, chiffre condensé. */
+.fx-kpi { gap: 6px; padding-top: 10px; border-top: 2px solid var(--forma-color-text); }
+.fx-kpi__label { font-size: 12.5px; font-weight: 600; color: var(--forma-color-text-muted); }
+.fx-kpi__value { font-family: var(--forma-font-display); font-stretch: var(--forma-font-display-stretch); font-size: var(--forma-type-figure-size); line-height: var(--forma-type-figure-line); font-weight: var(--forma-type-figure-weight); letter-spacing: var(--forma-type-figure-tracking); }
+.fx-kpi__value small { font-size: 0.45em; font-weight: 600; margin-left: 3px; color: var(--forma-color-text-muted); }
+
+/* Relevés : une rangée de lectures séparées par des filets, sans boîte. */
+.fx-readout { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; }
+.fx-readout > * { padding: 0 var(--forma-space-6); }
+.fx-readout > :first-child { padding-left: 0; }
+.fx-readout > * + * { border-left: 1px solid var(--forma-color-border); }
+.fx-readout .fx-kpi { padding-top: 0; border-top: 0; }
+@media (max-width: 1023.98px) {
+  .fx-readout { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--forma-space-6); }
+  .fx-readout > * { padding: 0 var(--forma-space-4); }
+  .fx-readout > :nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+
+/* Panneau héros : l'objet principal de l'app (courbe, file, plan) et sa lecture.
+ * Un filet en teinte d'app au-dessus : le seul endroit où l'app signe l'écran. */
+.fx-hero { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 2.4fr); gap: var(--forma-space-8); padding-top: var(--forma-space-4); border-top: 3px solid var(--forma-color-action); }
+.fx-hero__reading { display: flex; flex-direction: column; gap: var(--forma-space-2); min-width: 0; }
+.fx-hero__label { font-size: 13px; font-weight: 650; color: var(--forma-color-text-muted); }
+.fx-hero__figure { margin: 0; font-family: var(--forma-font-display); font-stretch: var(--forma-font-display-stretch); font-weight: 700; font-size: clamp(48px, 5vw, 72px); line-height: 0.95; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.fx-hero__figure small { font-size: 0.4em; font-weight: 600; margin-left: 4px; color: var(--forma-color-text-muted); }
+.fx-hero__meta { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding-top: var(--forma-space-4); font-size: 13px; color: var(--forma-color-text-muted); }
+.fx-hero__object { min-width: 0; }
+@media (max-width: 1023.98px) { .fx-hero { grid-template-columns: minmax(0, 1fr); gap: var(--forma-space-4); } }
+
+/* Mouvement signature : une lecture qui change s'allume brièvement dans la teinte de l'app. */
+.fx-fresh-value { border-radius: 2px; }
+.fx-fresh-value[data-updated] { animation: fx-reading var(--forma-motion-slow) var(--forma-easing-standard) 2; }
+@keyframes fx-reading { 50% { background: var(--forma-color-action-quiet); color: var(--forma-color-action); } }
+@media (prefers-reduced-motion: reduce) { .fx-fresh-value[data-updated] { animation: none; } }
+
+/* Nouveauté : la teinte de l app, jamais le rouge réservé aux erreurs. */
+.fx-nav__dot { background: var(--forma-color-action); }
+
+/* Petits écrans : une table défile dans sa carte, des segments défilent sur une ligne. */
+.fx-card:has(> .fx-table) { overflow-x: auto; position: relative; }
+.fx-segments { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.fx-segment { flex: none; }
+.fx-page-head__actions { flex-wrap: wrap; min-width: 0; max-width: 100%; }

@@ -86,7 +86,21 @@ for (const theme of ["dark", "light"]) {
     ["info / badge", v(theme, "info"), mix(v(theme, "info"), sf, 0.14), AA],
     ["border / surface (non-texte)", v(theme, "border"), sf, 1.3],
     ["offline / surface (graphique)", v(theme, "offline"), sf, AA_LARGE],
+    ["border.control / surface", v(theme, "border.control"), sf, AA_LARGE],
+    ["border.control / bg", v(theme, "border.control"), bg, AA_LARGE],
   ];
+  // Teintes d'app : chacune remplace action, action.hover, action.quiet et on.action.
+  for (const [name, app] of Object.entries(tokens.color.app)) {
+    if (name.startsWith("$")) continue;
+    const a = (k) => app[theme][k].$value;
+    pairs.push(
+      [`app ${name} action / bg`, a("action"), bg, AA],
+      [`app ${name} action / surface`, a("action"), sf, AA],
+      [`app ${name} action / action.quiet`, a("action"), a("action.quiet"), AA],
+      [`app ${name} on.action / action`, a("on.action"), a("action"), AA],
+      [`app ${name} on.action / hover`, a("on.action"), a("action.hover"), AA],
+    );
+  }
   for (const [label, fg, back, min] of pairs) {
     const r = ratio(fg, back);
     const ok = r >= min;

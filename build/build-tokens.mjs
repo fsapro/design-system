@@ -85,11 +85,25 @@ const header = `/*! Forma by FSA v${version} — design system du lab.
  *  Thème clair par défaut ; sombre selon le système, ou forcé par data-forma-theme="dark" | "light".
  */`;
 
+/** Teintes d'app : data-forma-app="<nom>" remplace la teinte d'action dans les deux thèmes. */
+const apps = Object.entries(tokens.color.app).filter(([k]) => !k.startsWith("$"));
+const appDecls = (app, theme) =>
+  Object.entries(app[theme]).map(([k, t]) => [`color-${k.replace(/\./g, "-")}`, t.$value]);
+const appCss = apps.flatMap(([name, app]) => {
+  const a = `[data-forma-app='${name}']`;
+  return [
+    block(a, appDecls(app, "light")),
+    block(`[data-forma-theme='dark']${a},\n[data-forma-theme='dark'] ${a}`, appDecls(app, "dark")),
+    `@media (prefers-color-scheme: dark) {\n${block(`  :root:not([data-forma-theme])${a},\n  :root:not([data-forma-theme]) ${a}`, appDecls(app, "dark"), "    ")}\n}`,
+  ];
+});
+
 const tokensCss = [
   header,
   block(":root,\n[data-forma-theme='light']", [...themeDecls("light"), ...globalDecls()]),
   block("[data-forma-theme='dark']", darkDecls),
   `@media (prefers-color-scheme: dark) {\n${block("  :root:not([data-forma-theme])", darkDecls, "    ")}\n}`,
+  ...appCss,
   `@media (prefers-reduced-motion: reduce) {\n${block("  :root,\n  [data-forma-theme]", [["motion-fast", "0ms"], ["motion-normal", "0ms"], ["motion-slow", "0ms"]], "    ")}\n}`,
 ].join("\n\n") + "\n";
 
@@ -97,6 +111,8 @@ const flatJs = Object.fromEntries([
   ...globalDecls().map(([n, v]) => [n.replace(/-/g, "."), v]),
   ...[...themeDecls("dark"), ...darkElevation, ...seqDark].map(([n, v]) => [`theme.dark.${n.replace(/-/g, ".")}`, v]),
   ...themeDecls("light").map(([n, v]) => [`theme.light.${n.replace(/-/g, ".")}`, v]),
+  ...apps.flatMap(([name, app]) => ["light", "dark"].flatMap((th) =>
+    appDecls(app, th).map(([n, v]) => [`app.${name}.${th}.${n.replace(/-/g, ".")}`, v]))),
 ]);
 
 const tokensJs = `// Forma by FSA v${version} — généré, ne pas éditer.\nexport const version = ${JSON.stringify(version)};\nexport const tokens = ${JSON.stringify(flatJs, null, 2)};\nexport const cssVar = (name) => \`var(${P}\${name.replace(/\\./g, "-")})\`;\nexport default tokens;\n`;
@@ -122,7 +138,12 @@ const chartPalette = (theme) => {
     radius: parseInt(g["radius-control"], 10),
   };
 };
-const palettes = { light: chartPalette("light"), dark: chartPalette("dark") };
+const appPalette = (app, theme) => ({ action: app[theme].action.$value, actionQuiet: app[theme]["action.quiet"].$value });
+const palettes = {
+  light: chartPalette("light"),
+  dark: chartPalette("dark"),
+  apps: Object.fromEntries(apps.map(([name, app]) => [name, { light: appPalette(app, "light"), dark: appPalette(app, "dark") }])),
+};
 const echartsSrc = readFileSync(join(root, "src/forma.echarts.js"), "utf8");
 if (!echartsSrc.includes("/*@@PALETTES@@*/null")) throw new Error("src/forma.echarts.js : marqueur /*@@PALETTES@@*/null absent");
 const echartsJs = `// Forma by FSA v${version} — généré depuis src/forma.echarts.js et les tokens, ne pas éditer.\n` +

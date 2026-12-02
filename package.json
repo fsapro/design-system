@@ -1,6 +1,6 @@
 {
   "name": "@fsapro/forma",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Forma by FSA — design system des apps web du lab. Tokens DTCG, CSS de composants, comportements et thème ECharts, sans dépendance ni build côté consommateur.",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/fsapro/design-system.git" },

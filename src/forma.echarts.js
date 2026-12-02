@@ -23,9 +23,18 @@ function detect(opts = {}) {
   return typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-/** Couleurs du thème demandé ({ theme: "light" | "dark" }) ; par défaut celui de la page. */
+/** Teinte de l'app : opts.app, sinon data-forma-app sur <html>, sinon la teinte par défaut. */
+function detectApp(opts = {}) {
+  if (opts.app) return opts.app;
+  const doc = typeof document !== "undefined" ? document.documentElement : null;
+  return doc && doc.getAttribute("data-forma-app");
+}
+
+/** Couleurs du thème demandé ({ theme: "light" | "dark", app: "cobalt" … }) ; par défaut celles de la page. */
 export function formaPalette(opts = {}) {
-  return PALETTES[detect(opts || {})];
+  const theme = detect(opts || {});
+  const app = PALETTES.apps[detectApp(opts || {})];
+  return app ? { ...PALETTES[theme], ...app[theme] } : PALETTES[theme];
 }
 
 /* ---------- Formats français ---------- */
@@ -71,7 +80,7 @@ export function formaTheme(opts = {}) {
     nameTextStyle: { color: c.faint, fontSize: 11 },
   };
   return {
-    color: c.categorical,
+    color: [c.action, ...c.categorical.slice(1)], // la première série porte la teinte de l'app
     backgroundColor: "transparent",
     textStyle: { fontFamily: c.font, color: c.text },
     title: { textStyle: { color: c.text, fontWeight: 600, fontSize: 15 }, subtextStyle: { color: c.faint } },

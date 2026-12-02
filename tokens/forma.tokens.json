@@ -1,8 +1,8 @@
 {
   "$schema": "https://design-tokens.org/dtcg",
-  "$description": "Forma by FSA — design system du lab. Source unique de vérité des valeurs ; dist/ en est dérivé par build/build-tokens.mjs.",
+  "$description": "Forma by FSA — design system du lab, direction « instrument de bord ». Source unique de vérité des valeurs ; dist/ en est dérivé par build/build-tokens.mjs.",
   "$extensions": {
-    "fsa.version": "1.0.0",
+    "fsa.version": "2.0.0",
     "fsa.defaultTheme": "light"
   },
   "color": {
@@ -10,108 +10,115 @@
       "dark": {
         "bg": {
           "$type": "color",
-          "$value": "#111110",
+          "$value": "#0c0d0e",
           "$extensions": {
             "fsa.pantone": null,
-            "fsa.pantoneName": "ajusté pour le design system du lab",
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Fond de page"
           }
         },
         "surface": {
           "$type": "color",
-          "$value": "#1f1f1c",
+          "$value": "#161719",
           "$extensions": {
             "fsa.pantone": null,
-            "fsa.pantoneName": "dérivé de Stretch Limo",
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Carte, panneau, table"
           },
           "sunken": {
             "$type": "color",
-            "$value": "#292926",
+            "$value": "#1f2023",
             "$extensions": {
-              "fsa.pantone": "19-4005 TCX",
-              "fsa.pantoneName": "Stretch Limo",
+              "fsa.pantone": null,
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "En-tête de table, zone creuse"
             }
           },
           "hover": {
             "$type": "color",
-            "$value": "#32322e",
+            "$value": "#232427",
             "$extensions": {
               "fsa.pantone": null,
-              "fsa.pantoneName": "ajusté pour le design system du lab",
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Survol"
             }
           }
         },
         "border": {
           "$type": "color",
-          "$value": "#4a4a43",
+          "$value": "#3d3f43",
           "$extensions": {
             "fsa.pantone": null,
-            "fsa.pantoneName": "ajusté pour le design system du lab",
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Bord de carte, lisible sur fond très sombre"
           },
           "subtle": {
             "$type": "color",
-            "$value": "#31312d",
+            "$value": "#2a2b2e",
             "$extensions": {
               "fsa.pantone": null,
-              "fsa.pantoneName": "ajusté pour le design system du lab",
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Séparation interne"
+            }
+          },
+          "control": {
+            "$type": "color",
+            "$value": "#75777c",
+            "$extensions": {
+              "fsa.usage": "Bord des contrôles de saisie (champ, liste, case, interrupteur) : 3:1 minimum, WCAG 1.4.11"
             }
           }
         },
         "text": {
           "$type": "color",
-          "$value": "#e4e4de",
+          "$value": "#ededeb",
           "$extensions": {
             "fsa.pantone": null,
-            "fsa.pantoneName": "ajusté pour le design system du lab",
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Texte principal, adouci pour la lecture de nuit"
           },
           "muted": {
             "$type": "color",
-            "$value": "#b4b4ac",
+            "$value": "#b5b5b0",
             "$extensions": {
               "fsa.pantone": null,
-              "fsa.pantoneName": null,
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Texte secondaire"
             }
           },
           "faint": {
             "$type": "color",
-            "$value": "#9a9a92",
+            "$value": "#96968f",
             "$extensions": {
               "fsa.pantone": null,
-              "fsa.pantoneName": null,
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Métadonnée, libellé de colonne"
             }
           }
         },
         "action": {
           "$type": "color",
-          "$value": "#5e96cc",
+          "$value": "#ff7d45",
           "$extensions": {
             "fsa.pantone": null,
-            "fsa.pantoneName": "ajusté pour le design system du lab",
-            "fsa.usage": "Accent unique"
+            "fsa.pantoneName": "Forma 2 — instrument",
+            "fsa.usage": "Teinte de l'app : action, focus, élément actif, série principale. Remplacée par data-forma-app."
           },
           "hover": {
             "$type": "color",
-            "$value": "#7aabd8",
+            "$value": "#ff9b6e",
             "$extensions": {
               "fsa.pantone": null,
-              "fsa.pantoneName": null,
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Survol d'action"
             }
           },
           "quiet": {
             "$type": "color",
-            "$value": "#1c2c3d",
+            "$value": "#3a1d10",
             "$extensions": {
               "fsa.pantone": null,
-              "fsa.pantoneName": null,
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Fond d'état sélectionné"
             }
           }
@@ -119,69 +126,69 @@
         "on": {
           "action": {
             "$type": "color",
-            "$value": "#0f1b26",
+            "$value": "#1a0b04",
             "$extensions": {
               "fsa.pantone": null,
-              "fsa.pantoneName": "dérivé d'Ocean Depths",
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Texte sur aplat d'action"
             }
           },
           "danger": {
             "$type": "color",
-            "$value": "#20100c",
+            "$value": "#1f0609",
             "$extensions": {
               "fsa.pantone": null,
-              "fsa.pantoneName": "dérivé — pas de référence print",
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Texte sur aplat destructif"
             }
           }
         },
         "success": {
           "$type": "color",
-          "$value": "#6ca679",
+          "$value": "#6cbf7d",
           "$extensions": {
             "fsa.pantone": null,
-            "fsa.pantoneName": "ajusté pour le design system du lab",
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Succès"
           }
         },
         "warning": {
           "$type": "color",
-          "$value": "#cfa63e",
+          "$value": "#e0b04a",
           "$extensions": {
             "fsa.pantone": null,
-            "fsa.pantoneName": "dérivé de Spicy Mustard",
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Statut à clarifier"
           }
         },
         "danger": {
           "$type": "color",
-          "$value": "#dc7b6e",
+          "$value": "#f07a85",
           "$extensions": {
             "fsa.pantone": null,
-            "fsa.pantoneName": "ajusté pour le design system du lab",
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Danger"
           }
         },
         "info": {
           "$type": "color",
-          "$value": "#629ad0",
+          "$value": "#7fb0f0",
           "$extensions": {
             "fsa.pantone": null,
-            "fsa.pantoneName": "dérivé de Chill Blue",
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Statut actif, information"
           }
         },
         "offline": {
           "$type": "color",
-          "$value": "#7c7c75",
+          "$value": "#7c7c76",
           "$extensions": {
             "fsa.usage": "Appareil ou service hors ligne (graphique, 3:1)"
           }
         },
         "scrim": {
           "$type": "color",
-          "$value": "rgba(0, 0, 0, 0.5)",
+          "$value": "rgba(0, 0, 0, 0.6)",
           "$extensions": {
             "fsa.usage": "Voile sous une fenêtre, un tiroir, le menu en tiroir"
           }
@@ -190,10 +197,10 @@
       "light": {
         "bg": {
           "$type": "color",
-          "$value": "#f6f6f3",
+          "$value": "#f3f3f1",
           "$extensions": {
             "fsa.pantone": null,
-            "fsa.pantoneName": "ajusté pour le design system du lab",
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Fond de page, un ton sous les cartes blanches"
           }
         },
@@ -201,97 +208,104 @@
           "$type": "color",
           "$value": "#ffffff",
           "$extensions": {
-            "fsa.pantone": "11-0601 TCX",
-            "fsa.pantoneName": "Bright White",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Carte, panneau, table"
           },
           "sunken": {
             "$type": "color",
-            "$value": "#efefec",
+            "$value": "#ebebe8",
             "$extensions": {
-              "fsa.pantone": "13-4108 TCX",
-              "fsa.pantoneName": "Nimbus Cloud",
+              "fsa.pantone": null,
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "En-tête de table, zone creuse"
             }
           },
           "hover": {
             "$type": "color",
-            "$value": "#efefec",
+            "$value": "#ebebe8",
             "$extensions": {
-              "fsa.pantone": "13-4108 TCX",
-              "fsa.pantoneName": "Nimbus Cloud",
+              "fsa.pantone": null,
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Survol de ligne"
             }
           }
         },
         "border": {
           "$type": "color",
-          "$value": "#e1e1dc",
+          "$value": "#cfcfca",
           "$extensions": {
-            "fsa.pantone": "13-4108 TCX",
-            "fsa.pantoneName": "Nimbus Cloud",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Séparation structurelle"
           },
           "subtle": {
             "$type": "color",
-            "$value": "#efefec",
+            "$value": "#e6e6e2",
             "$extensions": {
-              "fsa.pantone": "13-4108 TCX",
-              "fsa.pantoneName": "Nimbus Cloud",
+              "fsa.pantone": null,
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Séparation interne"
+            }
+          },
+          "control": {
+            "$type": "color",
+            "$value": "#86867f",
+            "$extensions": {
+              "fsa.usage": "Bord des contrôles de saisie (champ, liste, case, interrupteur) : 3:1 minimum, WCAG 1.4.11"
             }
           }
         },
         "text": {
           "$type": "color",
-          "$value": "#292926",
+          "$value": "#121211",
           "$extensions": {
             "fsa.pantone": null,
-            "fsa.pantoneName": "dérivé de Stretch Limo",
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Texte principal"
           },
           "muted": {
             "$type": "color",
-            "$value": "#575751",
+            "$value": "#4a4a46",
             "$extensions": {
-              "fsa.pantone": "18-0201 TCX",
-              "fsa.pantoneName": "Castlerock",
+              "fsa.pantone": null,
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Texte secondaire"
             }
           },
           "faint": {
             "$type": "color",
-            "$value": "#6d6d65",
+            "$value": "#63635e",
             "$extensions": {
               "fsa.pantone": null,
-              "fsa.pantoneName": "→ Castlerock (assombri pour AA sur surface creuse)",
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Métadonnée, libellé de colonne"
             }
           }
         },
         "action": {
           "$type": "color",
-          "$value": "#2d6296",
+          "$value": "#bb3909",
           "$extensions": {
-            "fsa.pantone": "18-4244 TCX",
-            "fsa.pantoneName": "Directoire Blue",
-            "fsa.usage": "Bouton, lien, focus, série active"
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — instrument",
+            "fsa.usage": "Teinte de l'app : action, focus, élément actif, série principale. Remplacée par data-forma-app."
           },
           "hover": {
             "$type": "color",
-            "$value": "#24507c",
+            "$value": "#a33107",
             "$extensions": {
-              "fsa.pantone": "19-4826 TCX",
-              "fsa.pantoneName": "Dragonfly",
+              "fsa.pantone": null,
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Survol d'action"
             }
           },
           "quiet": {
             "$type": "color",
-            "$value": "#e7eef5",
+            "$value": "#fbe9e1",
             "$extensions": {
-              "fsa.pantone": "12-4305 TCX",
-              "fsa.pantoneName": "Spa Blue",
+              "fsa.pantone": null,
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Fond d'état sélectionné"
             }
           }
@@ -301,8 +315,8 @@
             "$type": "color",
             "$value": "#ffffff",
             "$extensions": {
-              "fsa.pantone": "11-0601 TCX",
-              "fsa.pantoneName": "Bright White",
+              "fsa.pantone": null,
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Texte sur aplat d'action"
             }
           },
@@ -310,58 +324,58 @@
             "$type": "color",
             "$value": "#ffffff",
             "$extensions": {
-              "fsa.pantone": "11-0601 TCX",
-              "fsa.pantoneName": "Bright White",
+              "fsa.pantone": null,
+              "fsa.pantoneName": "Forma 2 — instrument",
               "fsa.usage": "Texte sur aplat destructif"
             }
           }
         },
         "success": {
           "$type": "color",
-          "$value": "#396e44",
+          "$value": "#2f6b3c",
           "$extensions": {
             "fsa.pantone": null,
-            "fsa.pantoneName": "→ Sap Green (assombri pour AA sur fond de badge)",
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Statut abouti"
           }
         },
         "warning": {
           "$type": "color",
-          "$value": "#7e5b0f",
+          "$value": "#8a5a00",
           "$extensions": {
             "fsa.pantone": null,
-            "fsa.pantoneName": "→ Golden Amber (assombri pour AA sur fond de badge)",
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Statut à clarifier"
           }
         },
         "danger": {
           "$type": "color",
-          "$value": "#a83a2c",
+          "$value": "#b3243a",
           "$extensions": {
-            "fsa.pantone": "18-1438 TCX",
-            "fsa.pantoneName": "Marsala",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Statut critique, action destructive"
           }
         },
         "info": {
           "$type": "color",
-          "$value": "#2d6296",
+          "$value": "#285fa3",
           "$extensions": {
-            "fsa.pantone": "18-4244 TCX",
-            "fsa.pantoneName": "Directoire Blue",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — instrument",
             "fsa.usage": "Statut actif, information"
           }
         },
         "offline": {
           "$type": "color",
-          "$value": "#8a8a82",
+          "$value": "#8a8a84",
           "$extensions": {
             "fsa.usage": "Appareil ou service hors ligne (graphique, 3:1)"
           }
         },
         "scrim": {
           "$type": "color",
-          "$value": "rgba(20, 20, 18, 0.28)",
+          "$value": "rgba(12, 13, 14, 0.36)",
           "$extensions": {
             "fsa.usage": "Voile sous une fenêtre, un tiroir, le menu en tiroir"
           }
@@ -482,64 +496,64 @@
       "sequential": [
         {
           "$type": "color",
-          "$value": "#e7eef5",
+          "$value": "#ebebe8",
           "$extensions": {
-            "fsa.pantone": "12-4305 TCX",
-            "fsa.pantoneName": "Spa Blue",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — échelle d'encre",
             "fsa.usage": "Échelle séquentielle, pas 1"
           }
         },
         {
           "$type": "color",
-          "$value": "#a9c3da",
+          "$value": "#cdcdc8",
           "$extensions": {
-            "fsa.pantone": "14-4122 TCX",
-            "fsa.pantoneName": "Airy Blue",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — échelle d'encre",
             "fsa.usage": "Échelle séquentielle, pas 2"
           }
         },
         {
           "$type": "color",
-          "$value": "#5b89ad",
+          "$value": "#a3a39d",
           "$extensions": {
-            "fsa.pantone": "17-4320 TCX",
-            "fsa.pantoneName": "Chill Blue",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — échelle d'encre",
             "fsa.usage": "Échelle séquentielle, pas 3"
           }
         },
         {
           "$type": "color",
-          "$value": "#2d6296",
+          "$value": "#77776f",
           "$extensions": {
-            "fsa.pantone": "18-4244 TCX",
-            "fsa.pantoneName": "Directoire Blue",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — échelle d'encre",
             "fsa.usage": "Échelle séquentielle, pas 4"
           }
         },
         {
           "$type": "color",
-          "$value": "#1a3b5c",
+          "$value": "#4d4d48",
           "$extensions": {
-            "fsa.pantone": "19-4826 TCX",
-            "fsa.pantoneName": "Dragonfly",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — échelle d'encre",
             "fsa.usage": "Échelle séquentielle, pas 5"
           }
         },
         {
           "$type": "color",
-          "$value": "#13273d",
+          "$value": "#2b2b28",
           "$extensions": {
-            "fsa.pantone": "19-4013 TCX",
-            "fsa.pantoneName": "Midnight Navy",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — échelle d'encre",
             "fsa.usage": "Échelle séquentielle, pas 6"
           }
         },
         {
           "$type": "color",
-          "$value": "#0c1f33",
+          "$value": "#121211",
           "$extensions": {
-            "fsa.pantone": "19-4121 TCX",
-            "fsa.pantoneName": "Ocean Depths",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — échelle d'encre",
             "fsa.usage": "Échelle séquentielle, pas 7"
           }
         }
@@ -547,47 +561,255 @@
       "sequentialDark": [
         {
           "$type": "color",
-          "$value": "#34342f",
+          "$value": "#26272a",
           "$extensions": {
-            "fsa.usage": "Intensité 0 en thème sombre ; plus fort = plus clair"
+            "fsa.usage": "Intensité 0 en thème sombre ; plus fort = plus clair",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — échelle d'encre"
           }
         },
         {
           "$type": "color",
-          "$value": "#264a70",
+          "$value": "#46484c",
           "$extensions": {
-            "fsa.usage": "1"
+            "fsa.usage": "1",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — échelle d'encre"
           }
         },
         {
           "$type": "color",
-          "$value": "#3a73ab",
+          "$value": "#76787c",
           "$extensions": {
-            "fsa.usage": "2"
+            "fsa.usage": "2",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — échelle d'encre"
           }
         },
         {
           "$type": "color",
-          "$value": "#6aa1d6",
+          "$value": "#adaeb1",
           "$extensions": {
-            "fsa.usage": "3"
+            "fsa.usage": "3",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — échelle d'encre"
           }
         },
         {
           "$type": "color",
-          "$value": "#b3d0ec",
+          "$value": "#ededeb",
           "$extensions": {
-            "fsa.usage": "4 : plus fort = plus clair"
+            "fsa.usage": "4 : plus fort = plus clair",
+            "fsa.pantone": null,
+            "fsa.pantoneName": "Forma 2 — échelle d'encre"
           }
         }
       ]
+    },
+    "app": {
+      "$description": "Teintes d'app. Une app pose data-forma-app=\"<nom>\" sur <html> : sa teinte remplace action, action.hover, action.quiet et on.action dans les deux thèmes. Les couleurs d'état restent communes.",
+      "signal": {
+        "$description": "Signal — orange de tableau de bord, teinte par défaut",
+        "light": {
+          "action": {
+            "$type": "color",
+            "$value": "#bb3909"
+          },
+          "action.hover": {
+            "$type": "color",
+            "$value": "#a33107"
+          },
+          "action.quiet": {
+            "$type": "color",
+            "$value": "#fbe9e1"
+          },
+          "on.action": {
+            "$type": "color",
+            "$value": "#ffffff"
+          }
+        },
+        "dark": {
+          "action": {
+            "$type": "color",
+            "$value": "#ff7d45"
+          },
+          "action.hover": {
+            "$type": "color",
+            "$value": "#ff9b6e"
+          },
+          "action.quiet": {
+            "$type": "color",
+            "$value": "#3a1d10"
+          },
+          "on.action": {
+            "$type": "color",
+            "$value": "#1a0b04"
+          }
+        }
+      },
+      "cobalt": {
+        "$description": "Cobalt",
+        "light": {
+          "action": {
+            "$type": "color",
+            "$value": "#1f4fd1"
+          },
+          "action.hover": {
+            "$type": "color",
+            "$value": "#183fa8"
+          },
+          "action.quiet": {
+            "$type": "color",
+            "$value": "#e5ecfc"
+          },
+          "on.action": {
+            "$type": "color",
+            "$value": "#ffffff"
+          }
+        },
+        "dark": {
+          "action": {
+            "$type": "color",
+            "$value": "#7d9dff"
+          },
+          "action.hover": {
+            "$type": "color",
+            "$value": "#9cb5ff"
+          },
+          "action.quiet": {
+            "$type": "color",
+            "$value": "#17213f"
+          },
+          "on.action": {
+            "$type": "color",
+            "$value": "#0a1024"
+          }
+        }
+      },
+      "violet": {
+        "$description": "Violet",
+        "light": {
+          "action": {
+            "$type": "color",
+            "$value": "#6b3fc4"
+          },
+          "action.hover": {
+            "$type": "color",
+            "$value": "#56319f"
+          },
+          "action.quiet": {
+            "$type": "color",
+            "$value": "#efe9fb"
+          },
+          "on.action": {
+            "$type": "color",
+            "$value": "#ffffff"
+          }
+        },
+        "dark": {
+          "action": {
+            "$type": "color",
+            "$value": "#b393ff"
+          },
+          "action.hover": {
+            "$type": "color",
+            "$value": "#c7afff"
+          },
+          "action.quiet": {
+            "$type": "color",
+            "$value": "#261b3f"
+          },
+          "on.action": {
+            "$type": "color",
+            "$value": "#140b26"
+          }
+        }
+      },
+      "petrole": {
+        "$description": "Pétrole",
+        "light": {
+          "action": {
+            "$type": "color",
+            "$value": "#0d6b72"
+          },
+          "action.hover": {
+            "$type": "color",
+            "$value": "#0a565c"
+          },
+          "action.quiet": {
+            "$type": "color",
+            "$value": "#e0f0f1"
+          },
+          "on.action": {
+            "$type": "color",
+            "$value": "#ffffff"
+          }
+        },
+        "dark": {
+          "action": {
+            "$type": "color",
+            "$value": "#4fc3c9"
+          },
+          "action.hover": {
+            "$type": "color",
+            "$value": "#78d4d8"
+          },
+          "action.quiet": {
+            "$type": "color",
+            "$value": "#0f2c2e"
+          },
+          "on.action": {
+            "$type": "color",
+            "$value": "#021516"
+          }
+        }
+      },
+      "graphite": {
+        "$description": "Graphite — app sobre, l'encre sert d'accent",
+        "light": {
+          "action": {
+            "$type": "color",
+            "$value": "#2b2b29"
+          },
+          "action.hover": {
+            "$type": "color",
+            "$value": "#000000"
+          },
+          "action.quiet": {
+            "$type": "color",
+            "$value": "#e6e6e2"
+          },
+          "on.action": {
+            "$type": "color",
+            "$value": "#ffffff"
+          }
+        },
+        "dark": {
+          "action": {
+            "$type": "color",
+            "$value": "#ededeb"
+          },
+          "action.hover": {
+            "$type": "color",
+            "$value": "#ffffff"
+          },
+          "action.quiet": {
+            "$type": "color",
+            "$value": "#2a2b2e"
+          },
+          "on.action": {
+            "$type": "color",
+            "$value": "#0c0d0e"
+          }
+        }
+      }
     }
   },
   "font": {
     "sans": {
       "$type": "fontFamily",
       "$value": [
-        "IBM Plex Sans",
+        "Archivo",
         "system-ui",
         "Segoe UI",
         "sans-serif"
@@ -605,25 +827,57 @@
     "num": {
       "$type": "fontFamily",
       "$value": [
-        "IBM Plex Sans",
+        "Archivo",
         "system-ui",
         "Segoe UI",
         "sans-serif"
       ],
       "$extensions": {
-        "fsa.usage": "Valeurs chiffrées : même famille que le texte, chiffres tabulaires par .fx-num"
+        "fsa.usage": "Valeurs chiffrées : Archivo, chiffres tabulaires par .fx-num"
+      }
+    },
+    "display": {
+      "$type": "fontFamily",
+      "$value": [
+        "Archivo",
+        "system-ui",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "fsa.usage": "Titres et chiffres d'instrument : Archivo en largeur condensée (font-stretch: var(--forma-font-display-stretch))"
+      }
+    },
+    "display-stretch": {
+      "$type": "dimension",
+      "$value": "75%",
+      "$extensions": {
+        "fsa.usage": "Largeur condensée des titres et chiffres (axe wdth d'Archivo, 62 à 125 %)"
       }
     }
   },
   "typography": {
+    "figure": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "44px",
+        "lineHeight": "1",
+        "fontWeight": 700,
+        "letterSpacing": "-0.01em"
+      },
+      "$extensions": {
+        "fsa.usage": "Chiffre d'instrument : la lecture principale d'un écran"
+      }
+    },
     "2xl": {
       "$type": "typography",
       "$value": {
-        "fontFamily": "{font.sans}",
-        "fontSize": "31px",
-        "lineHeight": "1.15",
-        "fontWeight": 600,
-        "letterSpacing": "-0.02em"
+        "fontFamily": "{font.display}",
+        "fontSize": "40px",
+        "lineHeight": "1.05",
+        "fontWeight": 700,
+        "letterSpacing": "-0.01em"
       },
       "$extensions": {
         "fsa.usage": "Titre de vue principale"
@@ -632,11 +886,11 @@
     "xl": {
       "$type": "typography",
       "$value": {
-        "fontFamily": "{font.sans}",
-        "fontSize": "25px",
-        "lineHeight": "1.2",
-        "fontWeight": 600,
-        "letterSpacing": "-0.015em"
+        "fontFamily": "{font.display}",
+        "fontSize": "30px",
+        "lineHeight": "1.1",
+        "fontWeight": 700,
+        "letterSpacing": "-0.005em"
       },
       "$extensions": {
         "fsa.usage": "Titre d'écran"
@@ -646,10 +900,10 @@
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
-        "fontSize": "20px",
+        "fontSize": "19px",
         "lineHeight": "1.25",
-        "fontWeight": 600,
-        "letterSpacing": "-0.015em"
+        "fontWeight": 650,
+        "letterSpacing": "-0.01em"
       },
       "$extensions": {
         "fsa.usage": "Titre de section"
@@ -685,7 +939,7 @@
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
-        "fontSize": "11.5px",
+        "fontSize": "12px",
         "lineHeight": "1.45",
         "fontWeight": 400,
         "letterSpacing": "0"
@@ -741,14 +995,14 @@
   "radius": {
     "control": {
       "$type": "dimension",
-      "$value": "8px",
+      "$value": "4px",
       "$extensions": {
         "fsa.usage": "Bouton, champ, badge"
       }
     },
     "surface": {
       "$type": "dimension",
-      "$value": "12px",
+      "$value": "6px",
       "$extensions": {
         "fsa.usage": "Carte, panneau, overlay"
       }
@@ -780,10 +1034,10 @@
     },
     "1": {
       "$type": "shadow",
-      "$value": "0 1px 2px rgba(22,22,20,.06), 0 2px 8px -2px rgba(22,22,20,.06)",
+      "$value": "none",
       "$extensions": {
-        "fsa.usage": "Carte",
-        "fsa.dark": "0 1px 2px rgba(0,0,0,.4), 0 2px 8px -2px rgba(0,0,0,.45)"
+        "fsa.usage": "Carte : aucune ombre, le filet suffit (instrument)",
+        "fsa.dark": "none"
       }
     },
     "2": {
