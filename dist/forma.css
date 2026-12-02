@@ -15,10 +15,6 @@
   --forma-color-text: #121211;
   --forma-color-text-muted: #4a4a46;
   --forma-color-text-faint: #63635e;
-  --forma-color-action: #bb3909;
-  --forma-color-action-hover: #a33107;
-  --forma-color-action-quiet: #fbe9e1;
-  --forma-color-on-action: #ffffff;
   --forma-color-on-danger: #ffffff;
   --forma-color-success: #2f6b3c;
   --forma-color-warning: #8a5a00;
@@ -26,6 +22,8 @@
   --forma-color-info: #285fa3;
   --forma-color-offline: #8a8a84;
   --forma-color-scrim: rgba(12, 13, 14, 0.36);
+  --forma-if-light:  ;
+  --forma-if-dark: initial;
   --forma-color-viz-cat-1: #ff7420;
   --forma-color-viz-cat-2: #008684;
   --forma-color-viz-cat-3: #bcca25;
@@ -123,10 +121,6 @@
   --forma-color-text: #ededeb;
   --forma-color-text-muted: #b5b5b0;
   --forma-color-text-faint: #96968f;
-  --forma-color-action: #ff7d45;
-  --forma-color-action-hover: #ff9b6e;
-  --forma-color-action-quiet: #3a1d10;
-  --forma-color-on-action: #1a0b04;
   --forma-color-on-danger: #1f0609;
   --forma-color-success: #6cbf7d;
   --forma-color-warning: #e0b04a;
@@ -142,6 +136,8 @@
   --forma-color-viz-seq-3: #76787c;
   --forma-color-viz-seq-4: #adaeb1;
   --forma-color-viz-seq-5: #ededeb;
+  --forma-if-light: initial;
+  --forma-if-dark:  ;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -156,10 +152,6 @@
     --forma-color-text: #ededeb;
     --forma-color-text-muted: #b5b5b0;
     --forma-color-text-faint: #96968f;
-    --forma-color-action: #ff7d45;
-    --forma-color-action-hover: #ff9b6e;
-    --forma-color-action-quiet: #3a1d10;
-    --forma-color-on-action: #1a0b04;
     --forma-color-on-danger: #1f0609;
     --forma-color-success: #6cbf7d;
     --forma-color-warning: #e0b04a;
@@ -175,132 +167,84 @@
     --forma-color-viz-seq-3: #76787c;
     --forma-color-viz-seq-4: #adaeb1;
     --forma-color-viz-seq-5: #ededeb;
+    --forma-if-light: initial;
+    --forma-if-dark:  ;
 }
+}
+
+:root {
+  --forma-app-action-light: #bb3909;
+  --forma-app-action-hover-light: #a33107;
+  --forma-app-action-quiet-light: #fbe9e1;
+  --forma-app-on-action-light: #ffffff;
+  --forma-app-action-dark: #ff7d45;
+  --forma-app-action-hover-dark: #ff9b6e;
+  --forma-app-action-quiet-dark: #3a1d10;
+  --forma-app-on-action-dark: #1a0b04;
 }
 
 [data-forma-app='signal'] {
-  --forma-color-action: #bb3909;
-  --forma-color-action-hover: #a33107;
-  --forma-color-action-quiet: #fbe9e1;
-  --forma-color-on-action: #ffffff;
-}
-
-[data-forma-theme='dark'][data-forma-app='signal'],
-[data-forma-theme='dark'] [data-forma-app='signal'] {
-  --forma-color-action: #ff7d45;
-  --forma-color-action-hover: #ff9b6e;
-  --forma-color-action-quiet: #3a1d10;
-  --forma-color-on-action: #1a0b04;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-forma-theme])[data-forma-app='signal'],
-  :root:not([data-forma-theme]) [data-forma-app='signal'] {
-    --forma-color-action: #ff7d45;
-    --forma-color-action-hover: #ff9b6e;
-    --forma-color-action-quiet: #3a1d10;
-    --forma-color-on-action: #1a0b04;
-}
+  --forma-app-action-light: #bb3909;
+  --forma-app-action-hover-light: #a33107;
+  --forma-app-action-quiet-light: #fbe9e1;
+  --forma-app-on-action-light: #ffffff;
+  --forma-app-action-dark: #ff7d45;
+  --forma-app-action-hover-dark: #ff9b6e;
+  --forma-app-action-quiet-dark: #3a1d10;
+  --forma-app-on-action-dark: #1a0b04;
 }
 
 [data-forma-app='cobalt'] {
-  --forma-color-action: #1f4fd1;
-  --forma-color-action-hover: #183fa8;
-  --forma-color-action-quiet: #e5ecfc;
-  --forma-color-on-action: #ffffff;
-}
-
-[data-forma-theme='dark'][data-forma-app='cobalt'],
-[data-forma-theme='dark'] [data-forma-app='cobalt'] {
-  --forma-color-action: #7d9dff;
-  --forma-color-action-hover: #9cb5ff;
-  --forma-color-action-quiet: #17213f;
-  --forma-color-on-action: #0a1024;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-forma-theme])[data-forma-app='cobalt'],
-  :root:not([data-forma-theme]) [data-forma-app='cobalt'] {
-    --forma-color-action: #7d9dff;
-    --forma-color-action-hover: #9cb5ff;
-    --forma-color-action-quiet: #17213f;
-    --forma-color-on-action: #0a1024;
-}
+  --forma-app-action-light: #1f4fd1;
+  --forma-app-action-hover-light: #183fa8;
+  --forma-app-action-quiet-light: #e5ecfc;
+  --forma-app-on-action-light: #ffffff;
+  --forma-app-action-dark: #7d9dff;
+  --forma-app-action-hover-dark: #9cb5ff;
+  --forma-app-action-quiet-dark: #17213f;
+  --forma-app-on-action-dark: #0a1024;
 }
 
 [data-forma-app='violet'] {
-  --forma-color-action: #6b3fc4;
-  --forma-color-action-hover: #56319f;
-  --forma-color-action-quiet: #efe9fb;
-  --forma-color-on-action: #ffffff;
-}
-
-[data-forma-theme='dark'][data-forma-app='violet'],
-[data-forma-theme='dark'] [data-forma-app='violet'] {
-  --forma-color-action: #b393ff;
-  --forma-color-action-hover: #c7afff;
-  --forma-color-action-quiet: #261b3f;
-  --forma-color-on-action: #140b26;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-forma-theme])[data-forma-app='violet'],
-  :root:not([data-forma-theme]) [data-forma-app='violet'] {
-    --forma-color-action: #b393ff;
-    --forma-color-action-hover: #c7afff;
-    --forma-color-action-quiet: #261b3f;
-    --forma-color-on-action: #140b26;
-}
+  --forma-app-action-light: #6b3fc4;
+  --forma-app-action-hover-light: #56319f;
+  --forma-app-action-quiet-light: #efe9fb;
+  --forma-app-on-action-light: #ffffff;
+  --forma-app-action-dark: #b393ff;
+  --forma-app-action-hover-dark: #c7afff;
+  --forma-app-action-quiet-dark: #261b3f;
+  --forma-app-on-action-dark: #140b26;
 }
 
 [data-forma-app='petrole'] {
-  --forma-color-action: #0d6b72;
-  --forma-color-action-hover: #0a565c;
-  --forma-color-action-quiet: #e0f0f1;
-  --forma-color-on-action: #ffffff;
-}
-
-[data-forma-theme='dark'][data-forma-app='petrole'],
-[data-forma-theme='dark'] [data-forma-app='petrole'] {
-  --forma-color-action: #4fc3c9;
-  --forma-color-action-hover: #78d4d8;
-  --forma-color-action-quiet: #0f2c2e;
-  --forma-color-on-action: #021516;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-forma-theme])[data-forma-app='petrole'],
-  :root:not([data-forma-theme]) [data-forma-app='petrole'] {
-    --forma-color-action: #4fc3c9;
-    --forma-color-action-hover: #78d4d8;
-    --forma-color-action-quiet: #0f2c2e;
-    --forma-color-on-action: #021516;
-}
+  --forma-app-action-light: #0d6b72;
+  --forma-app-action-hover-light: #0a565c;
+  --forma-app-action-quiet-light: #e0f0f1;
+  --forma-app-on-action-light: #ffffff;
+  --forma-app-action-dark: #4fc3c9;
+  --forma-app-action-hover-dark: #78d4d8;
+  --forma-app-action-quiet-dark: #0f2c2e;
+  --forma-app-on-action-dark: #021516;
 }
 
 [data-forma-app='graphite'] {
-  --forma-color-action: #2b2b29;
-  --forma-color-action-hover: #000000;
-  --forma-color-action-quiet: #e6e6e2;
-  --forma-color-on-action: #ffffff;
+  --forma-app-action-light: #2b2b29;
+  --forma-app-action-hover-light: #000000;
+  --forma-app-action-quiet-light: #e6e6e2;
+  --forma-app-on-action-light: #ffffff;
+  --forma-app-action-dark: #ededeb;
+  --forma-app-action-hover-dark: #ffffff;
+  --forma-app-action-quiet-dark: #2a2b2e;
+  --forma-app-on-action-dark: #0c0d0e;
 }
 
-[data-forma-theme='dark'][data-forma-app='graphite'],
-[data-forma-theme='dark'] [data-forma-app='graphite'] {
-  --forma-color-action: #ededeb;
-  --forma-color-action-hover: #ffffff;
-  --forma-color-action-quiet: #2a2b2e;
-  --forma-color-on-action: #0c0d0e;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-forma-theme])[data-forma-app='graphite'],
-  :root:not([data-forma-theme]) [data-forma-app='graphite'] {
-    --forma-color-action: #ededeb;
-    --forma-color-action-hover: #ffffff;
-    --forma-color-action-quiet: #2a2b2e;
-    --forma-color-on-action: #0c0d0e;
-}
+:root,
+[data-forma-theme],
+[data-forma-app] {
+  --forma-color-action: var(--forma-if-dark, var(--forma-app-action-light)) var(--forma-if-light, var(--forma-app-action-dark));
+  --forma-color-action-hover: var(--forma-if-dark, var(--forma-app-action-hover-light)) var(--forma-if-light, var(--forma-app-action-hover-dark));
+  --forma-color-action-quiet: var(--forma-if-dark, var(--forma-app-action-quiet-light)) var(--forma-if-light, var(--forma-app-action-quiet-dark));
+  --forma-color-on-action: var(--forma-if-dark, var(--forma-app-on-action-light)) var(--forma-if-light, var(--forma-app-on-action-dark));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1245,11 +1189,13 @@ dialog.fx-modal::backdrop, dialog.fx-drawer::backdrop { background: var(--forma-
 @keyframes fx-reading { 50% { background: var(--forma-color-action-quiet); color: var(--forma-color-action); } }
 @media (prefers-reduced-motion: reduce) { .fx-fresh-value[data-updated] { animation: none; } }
 
-/* Nouveauté : la teinte de l app, jamais le rouge réservé aux erreurs. */
+/* Nouveauté : la teinte de l'app, jamais le rouge réservé aux erreurs. */
 .fx-nav__dot { background: var(--forma-color-action); }
 
-/* Petits écrans : une table défile dans sa carte, des segments défilent sur une ligne. */
-.fx-card:has(> .fx-table) { overflow-x: auto; position: relative; }
+/* Petits écrans : une table défile dans sa carte (sous 1024 px seulement : au-delà, rien ne rogne
+   les menus de ligne ni les contours de focus), des segments défilent sur une ligne. */
+.fx-card:has(> .fx-table) { position: relative; }
+@media (max-width: 1023px) { .fx-card:has(> .fx-table) { overflow-x: auto; } }
 .fx-segments { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .fx-segment { flex: none; }
 .fx-page-head__actions { flex-wrap: wrap; min-width: 0; max-width: 100%; }

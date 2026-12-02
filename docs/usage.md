@@ -77,7 +77,7 @@ Durées `--forma-motion-fast` (120 ms), `--forma-motion-normal` (200 ms), `--for
 
 Forma est le design system des apps web du lab, ordinateur d'abord : direction « instrument de bord », rayons 6 px (surfaces) et 4 px (contrôles), hauteur de contrôle 36 px, filets plutôt qu'ombres, titres et valeurs en Archivo condensé, thème **clair par défaut** et sombre selon le système ou `data-forma-theme="dark"`.
 
-**Une teinte par app** : `<html data-forma-app="cobalt">` choisit la teinte d'action parmi `signal` (orange, par défaut sans attribut), `cobalt`, `violet`, `petrole` et `graphite`. Tout le reste est commun ; d'une app à l'autre changent la teinte, le nom et le monogramme du logo. Démonstration complète : [`docs/index.html`](index.html) (servir le dossier, par exemple `python3 -m http.server`, puis ouvrir `/docs/`).
+**Une teinte par app** : `<html data-forma-app="cobalt">` choisit la teinte d'action parmi `signal` (orange, par défaut sans attribut), `cobalt`, `violet`, `petrole` et `graphite`. Tout le reste est commun ; d'une app à l'autre changent la teinte, le nom et le monogramme du logo. Teinte et thème se posent sur `<html>` ou sur un sous-arbre, dans n'importe quel ordre d'imbrication. Sous 1024 px, une table défile dans sa carte : un menu de ligne ouvert près du bas de la carte y défile aussi. Démonstration complète : [`docs/index.html`](index.html) (servir le dossier, par exemple `python3 -m http.server`, puis ouvrir `/docs/`).
 
 ### Coque d'application
 

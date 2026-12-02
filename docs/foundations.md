@@ -84,7 +84,7 @@ Archivo est une police variable libre (OFL) avec un axe de largeur (62–125) : 
 - `type.xs` — 12px / 1.45 / 400 — Métadonnée.
 - `type.mono` — 13px / 1.5 / 400 — Identifiant.
 
-Minimum absolu : 12 px, réservé aux métadonnées. Les en-têtes de table sont en petites capitales espacées (11,5 px, seule exception, toujours en `text.muted`).
+Minimum absolu : 12 px, réservé aux métadonnées. Les en-têtes de table sont en capitales espacées (11,5 px, seule exception, en `text.faint`, qui reste AA).
 
 ## Espace, formes, élévation
 
