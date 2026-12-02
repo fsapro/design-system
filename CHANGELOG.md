@@ -8,9 +8,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versionnage s
 
 ## [Non publié]
 
-## [2.0.0] — proposé, en attente de validation
+## [2.0.0] — 2026-12-02
 
-Forma 2, direction « instrument de bord » (avenant PRD v1.4, décision D10 proposée). **Version majeure** : une app sur `v1.x` n'est pas touchée tant qu'elle garde son tag.
+Forma 2, direction « instrument de bord » (avenant PRD v1.4, décision D10). **Version majeure** : une app sur `v1.x` n'est pas touchée tant qu'elle garde son tag.
 
 ### Modifié (rupture)
 - **Une teinte par app** remplace « un seul accent » : `data-forma-app="signal|cobalt|violet|petrole|graphite"` remplace `action`, `action.hover`, `action.quiet` et `on.action` dans les deux thèmes. Sans attribut : `signal` (orange `#bb3909` en clair, `#ff7d45` en sombre). L'ancien bleu Directoire `#2d6296` disparaît.

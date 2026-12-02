@@ -4,7 +4,7 @@
 | --- | --- |
 | **Projet** | `forma-design-system` |
 | **Repository** | `fsapro/design-system` (existant, adopté) |
-| **Version du PRD** | 1.3 (avenants du 2026-11-22, sections 13 à 15) ; avenant v1.4 **proposé** le 2026-12-02 (section 16), en attente d'approbation |
+| **Version du PRD** | 1.4 (avenants du 2026-11-22, sections 13 à 15 ; avenant du 2026-12-02, section 16) |
 | **Statut** | `approved` |
 | **Approbateur** | Florent |
 | **Date d'approbation** | 2026-07-26 |
@@ -88,7 +88,7 @@ projet, indépendamment.
 6. *(v1.1)* Un inventaire lisible par machine liste chaque pièce de Forma avec son statut ; un contrôle bloquant en CI garantit qu'il couvre toutes les classes livrées et n'en cite aucune inexistante. Le README porte la règle « Forma d'abord ».
 7. *(v1.2)* La peau Lab est livrée en `v0.5.0` : tokens, classes, comportements et thème de graphes installables par `npm i github:fsapro/design-system#v0.5.0`, contrastes AA vérifiés en CI dans ses deux thèmes, inventaire à jour. Une page de démonstration rend la coque et les composants avec le paquet lui-même.
 8. *(v1.3)* En `v1.0.0`, Forma est Lab sans attribut à poser : clair par défaut, sombre selon le système ou `data-forma-theme`. Foundation n'est plus dans le paquet, elle est archivée dans `archive/foundation/` ; les versions `v0.4.0` et `v0.5.0` restent installables pour les apps qui l'utilisent. Contrastes AA vérifiés en CI dans les deux thèmes.
-9. *(v1.4, proposé)* En `v2.0.0`, Forma porte la direction « instrument de bord » : une teinte d'action par app (`data-forma-app`, cinq teintes, orange par défaut), Archivo avec titrage condensé, filets plutôt qu'ombres, rayons 4 / 6 px, lecture principale (`fx-hero`) et relevé (`fx-readout`), un seul mouvement signé (`fx-fresh-value`). Texte AA et contours de contrôle 3:1 vérifiés en CI dans les deux thèmes **et pour chaque teinte d'app** ; aucun débordement horizontal de la démonstration à 390 px ; les tags `v1.x` restent installables.
+9. *(v1.4)* En `v2.0.0`, Forma porte la direction « instrument de bord » : une teinte d'action par app (`data-forma-app`, cinq teintes, orange par défaut), Archivo avec titrage condensé, filets plutôt qu'ombres, rayons 4 / 6 px, lecture principale (`fx-hero`) et relevé (`fx-readout`), un seul mouvement signé (`fx-fresh-value`). Texte AA et contours de contrôle 3:1 vérifiés en CI dans les deux thèmes **et pour chaque teinte d'app** ; aucun débordement horizontal de la démonstration à 390 px ; les tags `v1.x` restent installables.
 
 ## 8. Premier milestone
 
@@ -129,7 +129,7 @@ une CI verte.
 | **D7** | Inventaire et règle « Forma d'abord ». | **Lancés** (Florent, 2026-11-22) : inventaire `catalog/forma.catalog.json` vérifié en CI, règle dans le README, et règle miroir dans `fsapro/project-template`. |
 | **D8** | Peau Lab. | **Livrée en v0.5.0** (Florent, 2026-11-22) : deuxième peau pour les apps web du lab, ordinateur d'abord ; un seul accent pour toutes les apps ; connexion Google seule (la double authentification est celle du compte Google) ; thème qui suit le système. Maquette de référence : page « Forma Lab » de l'atelier visuel. |
 | **D9** | Lab remplace Foundation. | **Forma 1.0.0 = Lab** (Florent, 2026-11-22) : « le design system du lab remplace celui créé avant, c'est mon système définitif ». Foundation archivée ; migration des apps existantes au cas par cas. Version majeure. |
-| **D10** | Forma 2 « instrument de bord ». | **Proposée** (2026-12-02), à trancher par Florent : identité visible (teintes, police, formes). Direction choisie par Florent en session : fil commun « instrument de bord », « une teinte par app », clair et sombre à parts égales ; et « le design system ne sert pas qu'à piloter mes lampes ». Choix d'Archivo (Google Fonts ou auto-hébergé) à valider : dépendance de chargement côté app. |
+| **D10** | Forma 2 « instrument de bord ». | **Approuvée** (Florent, 2026-12-02, « Oui, fusionne et tague ») : identité visible (teintes, police, formes). Direction choisie par Florent en session : fil commun « instrument de bord », « une teinte par app », clair et sombre à parts égales ; et « le design system ne sert pas qu'à piloter mes lampes ». Archivo retenue (Google Fonts ou auto-hébergée), chargée par l'app. |
 | **D5** | Visibilité du repository. | **`private` → `public`** (Florent, 2026-07-27), déclenchée par le premier consommateur réel (Open Product Intelligence, issue #61). Motif : les trois mécanismes de consommation d'un dépôt privé (git+ssh, GitHub Packages+token, vendoring) imposent un secret CI à provisionner pour **chaque** futur consommateur, indéfiniment — contraire à l'objectif « disponible sur étagère ». Aucun secret trouvé dans l'historique complet du repository avant bascule (vérifié). Effet vérifié : `curl` anonyme et `npm install github:fsapro/design-system#v0.4.0` résolvent sans identifiant. Axe « confidentialité » de la protection du périmètre — décision explicitement de Florent, pas déléguée. |
 
 ## 11. Décisions non résolues
@@ -179,9 +179,9 @@ bootstrap → milestone M1 → issues → pull requests → validation PM.
 
 **Critère.** Critère 8 (section 7). **Approbation.** Florent, en session, le 2026-11-22 (« Oui, tu peux le faire »).
 
-## 16. Avenant v1.4 — Forma 2, « instrument de bord », v2.0.0 (proposé le 2026-12-02)
+## 16. Avenant v1.4 — Forma 2, « instrument de bord », v2.0.0 (2026-12-02)
 
-**Statut.** `proposed` — en attente de l'approbation de Florent. Rien n'est fusionné ni tagué avant.
+**Statut.** `approved` — Florent, le 2026-12-02, après deux vérifications indépendantes publiées sur la PR #9.
 
 **Problème.** Revue impeccable du 2026-12-02 : Forma 1 est propre mais « sans âme ». Un seul accent bleu, des cartes à ombre douce et une rangée de chiffres clés identiques donnent des apps interchangeables, qui ressemblent à n'importe quel tableau de bord généré. Forma sert toutes les apps du lab (santé, sport, téléchargements, services, maison, notes), pas seulement la domotique.
 
@@ -197,4 +197,4 @@ bootstrap → milestone M1 → issues → pull requests → validation PM.
 
 **Conséquence de version.** Majeure (`v2.0.0`) : la règle « un seul accent » change de sens, valeurs de couleur, police et formes changées.
 
-**Critère.** Critère 9 (section 7). **Approbation.** En attente (Florent).
+**Critère.** Critère 9 (section 7). **Approbation.** Florent, en session, le 2026-12-02 (« Oui, fusionne et tague »).

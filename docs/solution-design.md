@@ -3,11 +3,11 @@
 ```yaml
 solution_design:
   template_used: solution-design-lightweight
-  prd_version: "1.3"
+  prd_version: "1.4"
   status: approved
   approved_by: Florent
   approved_at: "2026-07-26"
-  sd_version: "1.3"
+  sd_version: "1.4"
 ```
 
 Projet : `forma-design-system` · Repository : `fsapro/design-system` (existant, adopté)
@@ -158,7 +158,7 @@ Niveau 0 suffit pour le tag et le job d'installation.
 | 1.1 | 2026-11-22 | Avenant inventaire (PRD v1.1, critère 6) : `catalog/forma.catalog.json` écrit à la main, `build/check-catalog.mjs` sans dépendance sur le modèle de `check-contrast.mjs`, étape CI dédiée et présence vérifiée dans le paquet installé. Aucune dépendance, aucun service. Vérification : niveau 0 (contrôle déterministe, test négatif). | Florent |
 | 1.2 | 2026-11-22 | Peau Lab (PRD v1.2, critère 7), section 7 ci-dessous. Aucune dépendance ajoutée au paquet. Vérification : contrôles déterministes étendus + niveau 2 (gate de release). | Florent |
 | 1.3 | 2026-11-22 | Lab remplace Foundation (PRD v1.3, critère 8, D9), section 8 ci-dessous. Version majeure 1.0.0. Vérification : contrôles déterministes + niveau 2. | Florent |
-| 1.4 | 2026-12-02 | **Proposé.** Forma 2 « instrument de bord » (PRD v1.4, critère 9, D10), section 9 ci-dessous. Version majeure 2.0.0. Vérification : contrôles déterministes étendus aux teintes d'app + niveau 2 + validation visuelle de Florent. | en attente |
+| 1.4 | 2026-12-02 | Forma 2 « instrument de bord » (PRD v1.4, critère 9, D10), section 9 ci-dessous. Version majeure 2.0.0. Vérification : contrôles déterministes étendus aux teintes d'app + niveau 2 + validation de Florent. | Florent |
 
 ## 7. Avenant v1.2 — peau Lab
 
@@ -184,7 +184,7 @@ Niveau 0 suffit pour le tag et le job d'installation.
 
 **Impacts.** Contrat public : **oui, rupture** — d'où `v1.0.0`. Les apps sur `v0.4.0` / `v0.5.0` ne sont pas touchées tant qu'elles ne changent pas de tag. Données, sécurité, coût : non. Réversibilité : les tags antérieurs restent installables.
 
-## 9. Avenant v1.4 — Forma 2, « instrument de bord » (proposé)
+## 9. Avenant v1.4 — Forma 2, « instrument de bord »
 
 **Approche.** Garder l'outillage ; l'identité passe par les tokens et une section CSS dédiée, sans toucher aux noms des tokens sémantiques existants.
 
@@ -194,4 +194,4 @@ Niveau 0 suffit pour le tag et le job d'installation.
 - **Police.** Archivo et Plex Mono sont chargées par l'app (lien Google Fonts documenté, ou fichiers auto-hébergés) ; le paquet ne contient aucun fichier de police et n'ajoute aucune dépendance npm.
 - **Contrôles.** `check-contrast.mjs` : `border.control` ≥ 3:1 sur surface et fond ; pour chaque teinte d'app et chaque thème, action / fond, action / surface, action / fond creux, encre / action, encre / survol ≥ 4,5:1 (90 paires au total). `check-catalog` couvre les trois nouvelles classes.
 
-**Impacts.** Contrat public : **oui, rupture** — d'où `v2.0.0`. Les apps sur `v1.x` ne sont pas touchées tant qu'elles gardent leur tag. Données, sécurité, coût : non. Dépendance : chargement d'une police web côté app (à valider, D10). Réversibilité : les tags `v1.x` restent installables.
+**Impacts.** Contrat public : **oui, rupture** — d'où `v2.0.0`. Les apps sur `v1.x` ne sont pas touchées tant qu'elles gardent leur tag. Données, sécurité, coût : non. Dépendance : chargement d'une police web côté app (approuvé, D10). Réversibilité : les tags `v1.x` restent installables.
