@@ -1,5 +1,5 @@
-// Forma by FSA v1.0.0 — généré depuis src/forma.echarts.js et les tokens, ne pas éditer.
-/*! Forma by FSA v1.0.0 — thème Apache ECharts et fiches de graphes fx-chart/*.
+// Forma by FSA v2.0.0 — généré depuis src/forma.echarts.js et les tokens, ne pas éditer.
+/*! Forma by FSA v2.0.0 — thème Apache ECharts et fiches de graphes fx-chart/*.
  *  Le paquet n'importe pas ECharts : l'app l'installe et l'initialise.
  *
  *    import * as echarts from "echarts";
@@ -14,20 +14,20 @@
 
 const PALETTES = {
   "light": {
-    "bg": "#f6f6f3",
+    "bg": "#f3f3f1",
     "surface": "#ffffff",
-    "sunken": "#efefec",
-    "border": "#e1e1dc",
-    "borderSubtle": "#efefec",
-    "text": "#292926",
-    "muted": "#575751",
-    "faint": "#6d6d65",
-    "action": "#2d6296",
-    "actionQuiet": "#e7eef5",
-    "success": "#396e44",
-    "warning": "#7e5b0f",
-    "danger": "#a83a2c",
-    "offline": "#8a8a82",
+    "sunken": "#ebebe8",
+    "border": "#cfcfca",
+    "borderSubtle": "#e6e6e2",
+    "text": "#121211",
+    "muted": "#4a4a46",
+    "faint": "#63635e",
+    "action": "#bb3909",
+    "actionQuiet": "#fbe9e1",
+    "success": "#2f6b3c",
+    "warning": "#8a5a00",
+    "danger": "#b3243a",
+    "offline": "#8a8a84",
     "categorical": [
       "#ff7420",
       "#008684",
@@ -43,31 +43,31 @@ const PALETTES = {
       "#9c4c8d"
     ],
     "sequential": [
-      "#e7eef5",
-      "#a9c3da",
-      "#5b89ad",
-      "#2d6296",
-      "#1a3b5c"
+      "#ebebe8",
+      "#cdcdc8",
+      "#a3a39d",
+      "#77776f",
+      "#4d4d48"
     ],
-    "font": "'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif",
-    "fontNum": "'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif",
-    "radius": 8
+    "font": "Archivo, system-ui, 'Segoe UI', sans-serif",
+    "fontNum": "Archivo, system-ui, 'Segoe UI', sans-serif",
+    "radius": 4
   },
   "dark": {
-    "bg": "#111110",
-    "surface": "#1f1f1c",
-    "sunken": "#292926",
-    "border": "#4a4a43",
-    "borderSubtle": "#31312d",
-    "text": "#e4e4de",
-    "muted": "#b4b4ac",
-    "faint": "#9a9a92",
-    "action": "#5e96cc",
-    "actionQuiet": "#1c2c3d",
-    "success": "#6ca679",
-    "warning": "#cfa63e",
-    "danger": "#dc7b6e",
-    "offline": "#7c7c75",
+    "bg": "#0c0d0e",
+    "surface": "#161719",
+    "sunken": "#1f2023",
+    "border": "#3d3f43",
+    "borderSubtle": "#2a2b2e",
+    "text": "#ededeb",
+    "muted": "#b5b5b0",
+    "faint": "#96968f",
+    "action": "#ff7d45",
+    "actionQuiet": "#3a1d10",
+    "success": "#6cbf7d",
+    "warning": "#e0b04a",
+    "danger": "#f07a85",
+    "offline": "#7c7c76",
     "categorical": [
       "#ff7420",
       "#008684",
@@ -83,15 +83,67 @@ const PALETTES = {
       "#9c4c8d"
     ],
     "sequential": [
-      "#34342f",
-      "#264a70",
-      "#3a73ab",
-      "#6aa1d6",
-      "#b3d0ec"
+      "#26272a",
+      "#46484c",
+      "#76787c",
+      "#adaeb1",
+      "#ededeb"
     ],
-    "font": "'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif",
-    "fontNum": "'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif",
-    "radius": 8
+    "font": "Archivo, system-ui, 'Segoe UI', sans-serif",
+    "fontNum": "Archivo, system-ui, 'Segoe UI', sans-serif",
+    "radius": 4
+  },
+  "apps": {
+    "signal": {
+      "light": {
+        "action": "#bb3909",
+        "actionQuiet": "#fbe9e1"
+      },
+      "dark": {
+        "action": "#ff7d45",
+        "actionQuiet": "#3a1d10"
+      }
+    },
+    "cobalt": {
+      "light": {
+        "action": "#1f4fd1",
+        "actionQuiet": "#e5ecfc"
+      },
+      "dark": {
+        "action": "#7d9dff",
+        "actionQuiet": "#17213f"
+      }
+    },
+    "violet": {
+      "light": {
+        "action": "#6b3fc4",
+        "actionQuiet": "#efe9fb"
+      },
+      "dark": {
+        "action": "#b393ff",
+        "actionQuiet": "#261b3f"
+      }
+    },
+    "petrole": {
+      "light": {
+        "action": "#0d6b72",
+        "actionQuiet": "#e0f0f1"
+      },
+      "dark": {
+        "action": "#4fc3c9",
+        "actionQuiet": "#0f2c2e"
+      }
+    },
+    "graphite": {
+      "light": {
+        "action": "#2b2b29",
+        "actionQuiet": "#e6e6e2"
+      },
+      "dark": {
+        "action": "#ededeb",
+        "actionQuiet": "#2a2b2e"
+      }
+    }
   }
 };
 
@@ -105,9 +157,18 @@ function detect(opts = {}) {
   return typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-/** Couleurs du thème demandé ({ theme: "light" | "dark" }) ; par défaut celui de la page. */
+/** Teinte de l'app : opts.app, sinon data-forma-app sur <html>, sinon la teinte par défaut. */
+function detectApp(opts = {}) {
+  if (opts.app) return opts.app;
+  const doc = typeof document !== "undefined" ? document.documentElement : null;
+  return doc && doc.getAttribute("data-forma-app");
+}
+
+/** Couleurs du thème demandé ({ theme: "light" | "dark", app: "cobalt" … }) ; par défaut celles de la page. */
 export function formaPalette(opts = {}) {
-  return PALETTES[detect(opts || {})];
+  const theme = detect(opts || {});
+  const app = PALETTES.apps[detectApp(opts || {})];
+  return app ? { ...PALETTES[theme], ...app[theme] } : PALETTES[theme];
 }
 
 /* ---------- Formats français ---------- */
@@ -141,6 +202,28 @@ function tooltipFormatter(p, unit, digits) {
 
 /* ---------- Thème ---------- */
 
+/** Écart perceptif ΔE (CIE76) entre deux hex : sert à écarter les séries trop proches de la teinte d'app. */
+function deltaE(a, b) {
+  const lab = (h) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => {
+      const c = parseInt(h.slice(i, i + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+    const x = f((r * 0.4124 + g * 0.3576 + bl * 0.1805) / 0.95047);
+    const y = f(r * 0.2126 + g * 0.7152 + bl * 0.0722);
+    const z = f((r * 0.0193 + g * 0.1192 + bl * 0.9505) / 1.08883);
+    return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+  };
+  const [p, q] = [lab(a), lab(b)];
+  return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+}
+
+/** Série de couleurs : la teinte d'app d'abord, puis les catégorielles assez distinctes d'elle (ΔE ≥ 25). */
+export function seriesColors(c) {
+  return [c.action, ...c.categorical.slice(1).filter((h) => deltaE(c.action, h) >= 25)];
+}
+
 /** Objet de thème à passer à echarts.registerTheme(). */
 export function formaTheme(opts = {}) {
   const c = formaPalette(opts);
@@ -153,7 +236,7 @@ export function formaTheme(opts = {}) {
     nameTextStyle: { color: c.faint, fontSize: 11 },
   };
   return {
-    color: c.categorical,
+    color: seriesColors(c), // la première série porte la teinte de l'app, aucune autre ne s'y confond
     backgroundColor: "transparent",
     textStyle: { fontFamily: c.font, color: c.text },
     title: { textStyle: { color: c.text, fontWeight: 600, fontSize: 15 }, subtextStyle: { color: c.faint } },
@@ -284,5 +367,5 @@ export const charts = {
   },
 };
 
-export const version = "1.0.0";
+export const version = "2.0.0";
 export default formaTheme;

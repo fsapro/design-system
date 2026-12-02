@@ -1,4 +1,4 @@
-/*! Forma by FSA v1.0.0 — comportements des classes fx-*. Aucune dépendance.
+/*! Forma by FSA v2.0.0 — comportements des classes fx-*. Aucune dépendance.
  *  À charger dans <head> SANS defer : le thème mémorisé est appliqué avant le premier rendu,
  *  le reste se branche au chargement du document par délégation d'événements.
  *
@@ -192,5 +192,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 
-  window.Forma = { version: "1.0.0", theme: currentTheme, toggleTheme: toggleTheme };
+  window.Forma = { version: "2.0.0", theme: currentTheme, toggleTheme: toggleTheme };
 })();

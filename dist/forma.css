@@ -1,30 +1,29 @@
-/*! Forma by FSA v1.0.0 — design system du lab.
+/*! Forma by FSA v2.0.0 — design system du lab.
  *  Généré depuis tokens/forma.tokens.json — ne pas éditer à la main.
  *  Thème clair par défaut ; sombre selon le système, ou forcé par data-forma-theme="dark" | "light".
  */
 
 :root,
 [data-forma-theme='light'] {
-  --forma-color-bg: #f6f6f3;
+  --forma-color-bg: #f3f3f1;
   --forma-color-surface: #ffffff;
-  --forma-color-surface-sunken: #efefec;
-  --forma-color-surface-hover: #efefec;
-  --forma-color-border: #e1e1dc;
-  --forma-color-border-subtle: #efefec;
-  --forma-color-text: #292926;
-  --forma-color-text-muted: #575751;
-  --forma-color-text-faint: #6d6d65;
-  --forma-color-action: #2d6296;
-  --forma-color-action-hover: #24507c;
-  --forma-color-action-quiet: #e7eef5;
-  --forma-color-on-action: #ffffff;
+  --forma-color-surface-sunken: #ebebe8;
+  --forma-color-surface-hover: #ebebe8;
+  --forma-color-border: #cfcfca;
+  --forma-color-border-subtle: #e6e6e2;
+  --forma-color-border-control: #86867f;
+  --forma-color-text: #121211;
+  --forma-color-text-muted: #4a4a46;
+  --forma-color-text-faint: #63635e;
   --forma-color-on-danger: #ffffff;
-  --forma-color-success: #396e44;
-  --forma-color-warning: #7e5b0f;
-  --forma-color-danger: #a83a2c;
-  --forma-color-info: #2d6296;
-  --forma-color-offline: #8a8a82;
-  --forma-color-scrim: rgba(20, 20, 18, 0.28);
+  --forma-color-success: #2f6b3c;
+  --forma-color-warning: #8a5a00;
+  --forma-color-danger: #b3243a;
+  --forma-color-info: #285fa3;
+  --forma-color-offline: #8a8a84;
+  --forma-color-scrim: rgba(12, 13, 14, 0.36);
+  --forma-if-light:  ;
+  --forma-if-dark: initial;
   --forma-color-viz-cat-1: #ff7420;
   --forma-color-viz-cat-2: #008684;
   --forma-color-viz-cat-3: #bcca25;
@@ -37,16 +36,18 @@
   --forma-color-viz-cat-10: #a5b2aa;
   --forma-color-viz-cat-11: #7391c8;
   --forma-color-viz-cat-12: #9c4c8d;
-  --forma-color-viz-seq-1: #e7eef5;
-  --forma-color-viz-seq-2: #a9c3da;
-  --forma-color-viz-seq-3: #5b89ad;
-  --forma-color-viz-seq-4: #2d6296;
-  --forma-color-viz-seq-5: #1a3b5c;
-  --forma-color-viz-seq-6: #13273d;
-  --forma-color-viz-seq-7: #0c1f33;
-  --forma-font-sans: 'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif;
+  --forma-color-viz-seq-1: #ebebe8;
+  --forma-color-viz-seq-2: #cdcdc8;
+  --forma-color-viz-seq-3: #a3a39d;
+  --forma-color-viz-seq-4: #77776f;
+  --forma-color-viz-seq-5: #4d4d48;
+  --forma-color-viz-seq-6: #2b2b28;
+  --forma-color-viz-seq-7: #121211;
+  --forma-font-sans: Archivo, system-ui, 'Segoe UI', sans-serif;
   --forma-font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
-  --forma-font-num: 'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif;
+  --forma-font-num: Archivo, system-ui, 'Segoe UI', sans-serif;
+  --forma-font-display: Archivo, system-ui, 'Segoe UI', sans-serif;
+  --forma-font-display-stretch: 75%;
   --forma-space-1: 4px;
   --forma-space-2: 8px;
   --forma-space-3: 12px;
@@ -54,8 +55,8 @@
   --forma-space-6: 24px;
   --forma-space-8: 32px;
   --forma-space-12: 48px;
-  --forma-radius-control: 8px;
-  --forma-radius-surface: 12px;
+  --forma-radius-control: 4px;
+  --forma-radius-surface: 6px;
   --forma-radius-pill: 999px;
   --forma-size-control: 36px;
   --forma-motion-fast: 120ms;
@@ -64,24 +65,29 @@
   --forma-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --forma-easing-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
   --forma-elevation-0: none;
-  --forma-elevation-1: 0 1px 2px rgba(22,22,20,.06), 0 2px 8px -2px rgba(22,22,20,.06);
+  --forma-elevation-1: none;
   --forma-elevation-2: 0 4px 10px -2px rgba(22,22,20,.10), 0 12px 28px -8px rgba(22,22,20,.14);
   --forma-elevation-3: 0 12px 24px -6px rgba(22,22,20,.18), 0 32px 64px -16px rgba(22,22,20,.26);
-  --forma-type-2xl-family: var(--forma-font-sans);
-  --forma-type-2xl-size: 31px;
-  --forma-type-2xl-line: 1.15;
-  --forma-type-2xl-weight: 600;
-  --forma-type-2xl-tracking: -0.02em;
-  --forma-type-xl-family: var(--forma-font-sans);
-  --forma-type-xl-size: 25px;
-  --forma-type-xl-line: 1.2;
-  --forma-type-xl-weight: 600;
-  --forma-type-xl-tracking: -0.015em;
+  --forma-type-figure-family: var(--forma-font-display);
+  --forma-type-figure-size: 44px;
+  --forma-type-figure-line: 1;
+  --forma-type-figure-weight: 700;
+  --forma-type-figure-tracking: -0.01em;
+  --forma-type-2xl-family: var(--forma-font-display);
+  --forma-type-2xl-size: 40px;
+  --forma-type-2xl-line: 1.05;
+  --forma-type-2xl-weight: 700;
+  --forma-type-2xl-tracking: -0.01em;
+  --forma-type-xl-family: var(--forma-font-display);
+  --forma-type-xl-size: 30px;
+  --forma-type-xl-line: 1.1;
+  --forma-type-xl-weight: 700;
+  --forma-type-xl-tracking: -0.005em;
   --forma-type-lg-family: var(--forma-font-sans);
-  --forma-type-lg-size: 20px;
+  --forma-type-lg-size: 19px;
   --forma-type-lg-line: 1.25;
-  --forma-type-lg-weight: 600;
-  --forma-type-lg-tracking: -0.015em;
+  --forma-type-lg-weight: 650;
+  --forma-type-lg-tracking: -0.01em;
   --forma-type-base-family: var(--forma-font-sans);
   --forma-type-base-size: 15px;
   --forma-type-base-line: 1.5;
@@ -93,7 +99,7 @@
   --forma-type-sm-weight: 400;
   --forma-type-sm-tracking: 0;
   --forma-type-xs-family: var(--forma-font-sans);
-  --forma-type-xs-size: 11.5px;
+  --forma-type-xs-size: 12px;
   --forma-type-xs-line: 1.45;
   --forma-type-xs-weight: 400;
   --forma-type-xs-tracking: 0;
@@ -105,67 +111,140 @@
 }
 
 [data-forma-theme='dark'] {
-  --forma-color-bg: #111110;
-  --forma-color-surface: #1f1f1c;
-  --forma-color-surface-sunken: #292926;
-  --forma-color-surface-hover: #32322e;
-  --forma-color-border: #4a4a43;
-  --forma-color-border-subtle: #31312d;
-  --forma-color-text: #e4e4de;
-  --forma-color-text-muted: #b4b4ac;
-  --forma-color-text-faint: #9a9a92;
-  --forma-color-action: #5e96cc;
-  --forma-color-action-hover: #7aabd8;
-  --forma-color-action-quiet: #1c2c3d;
-  --forma-color-on-action: #0f1b26;
-  --forma-color-on-danger: #20100c;
-  --forma-color-success: #6ca679;
-  --forma-color-warning: #cfa63e;
-  --forma-color-danger: #dc7b6e;
-  --forma-color-info: #629ad0;
-  --forma-color-offline: #7c7c75;
-  --forma-color-scrim: rgba(0, 0, 0, 0.5);
-  --forma-elevation-1: 0 1px 2px rgba(0,0,0,.4), 0 2px 8px -2px rgba(0,0,0,.45);
+  --forma-color-bg: #0c0d0e;
+  --forma-color-surface: #161719;
+  --forma-color-surface-sunken: #1f2023;
+  --forma-color-surface-hover: #232427;
+  --forma-color-border: #3d3f43;
+  --forma-color-border-subtle: #2a2b2e;
+  --forma-color-border-control: #75777c;
+  --forma-color-text: #ededeb;
+  --forma-color-text-muted: #b5b5b0;
+  --forma-color-text-faint: #96968f;
+  --forma-color-on-danger: #1f0609;
+  --forma-color-success: #6cbf7d;
+  --forma-color-warning: #e0b04a;
+  --forma-color-danger: #f07a85;
+  --forma-color-info: #7fb0f0;
+  --forma-color-offline: #7c7c76;
+  --forma-color-scrim: rgba(0, 0, 0, 0.6);
+  --forma-elevation-1: none;
   --forma-elevation-2: 0 4px 10px -2px rgba(0,0,0,.45), 0 12px 28px -8px rgba(0,0,0,.55);
   --forma-elevation-3: 0 12px 24px -6px rgba(0,0,0,.55), 0 32px 64px -16px rgba(0,0,0,.7);
-  --forma-color-viz-seq-1: #34342f;
-  --forma-color-viz-seq-2: #264a70;
-  --forma-color-viz-seq-3: #3a73ab;
-  --forma-color-viz-seq-4: #6aa1d6;
-  --forma-color-viz-seq-5: #b3d0ec;
+  --forma-color-viz-seq-1: #26272a;
+  --forma-color-viz-seq-2: #46484c;
+  --forma-color-viz-seq-3: #76787c;
+  --forma-color-viz-seq-4: #adaeb1;
+  --forma-color-viz-seq-5: #ededeb;
+  --forma-if-light: initial;
+  --forma-if-dark:  ;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-forma-theme]) {
-    --forma-color-bg: #111110;
-    --forma-color-surface: #1f1f1c;
-    --forma-color-surface-sunken: #292926;
-    --forma-color-surface-hover: #32322e;
-    --forma-color-border: #4a4a43;
-    --forma-color-border-subtle: #31312d;
-    --forma-color-text: #e4e4de;
-    --forma-color-text-muted: #b4b4ac;
-    --forma-color-text-faint: #9a9a92;
-    --forma-color-action: #5e96cc;
-    --forma-color-action-hover: #7aabd8;
-    --forma-color-action-quiet: #1c2c3d;
-    --forma-color-on-action: #0f1b26;
-    --forma-color-on-danger: #20100c;
-    --forma-color-success: #6ca679;
-    --forma-color-warning: #cfa63e;
-    --forma-color-danger: #dc7b6e;
-    --forma-color-info: #629ad0;
-    --forma-color-offline: #7c7c75;
-    --forma-color-scrim: rgba(0, 0, 0, 0.5);
-    --forma-elevation-1: 0 1px 2px rgba(0,0,0,.4), 0 2px 8px -2px rgba(0,0,0,.45);
+    --forma-color-bg: #0c0d0e;
+    --forma-color-surface: #161719;
+    --forma-color-surface-sunken: #1f2023;
+    --forma-color-surface-hover: #232427;
+    --forma-color-border: #3d3f43;
+    --forma-color-border-subtle: #2a2b2e;
+    --forma-color-border-control: #75777c;
+    --forma-color-text: #ededeb;
+    --forma-color-text-muted: #b5b5b0;
+    --forma-color-text-faint: #96968f;
+    --forma-color-on-danger: #1f0609;
+    --forma-color-success: #6cbf7d;
+    --forma-color-warning: #e0b04a;
+    --forma-color-danger: #f07a85;
+    --forma-color-info: #7fb0f0;
+    --forma-color-offline: #7c7c76;
+    --forma-color-scrim: rgba(0, 0, 0, 0.6);
+    --forma-elevation-1: none;
     --forma-elevation-2: 0 4px 10px -2px rgba(0,0,0,.45), 0 12px 28px -8px rgba(0,0,0,.55);
     --forma-elevation-3: 0 12px 24px -6px rgba(0,0,0,.55), 0 32px 64px -16px rgba(0,0,0,.7);
-    --forma-color-viz-seq-1: #34342f;
-    --forma-color-viz-seq-2: #264a70;
-    --forma-color-viz-seq-3: #3a73ab;
-    --forma-color-viz-seq-4: #6aa1d6;
-    --forma-color-viz-seq-5: #b3d0ec;
+    --forma-color-viz-seq-1: #26272a;
+    --forma-color-viz-seq-2: #46484c;
+    --forma-color-viz-seq-3: #76787c;
+    --forma-color-viz-seq-4: #adaeb1;
+    --forma-color-viz-seq-5: #ededeb;
+    --forma-if-light: initial;
+    --forma-if-dark:  ;
 }
+}
+
+:root {
+  --forma-app-action-light: #bb3909;
+  --forma-app-action-hover-light: #a33107;
+  --forma-app-action-quiet-light: #fbe9e1;
+  --forma-app-on-action-light: #ffffff;
+  --forma-app-action-dark: #ff7d45;
+  --forma-app-action-hover-dark: #ff9b6e;
+  --forma-app-action-quiet-dark: #3a1d10;
+  --forma-app-on-action-dark: #1a0b04;
+}
+
+[data-forma-app='signal'] {
+  --forma-app-action-light: #bb3909;
+  --forma-app-action-hover-light: #a33107;
+  --forma-app-action-quiet-light: #fbe9e1;
+  --forma-app-on-action-light: #ffffff;
+  --forma-app-action-dark: #ff7d45;
+  --forma-app-action-hover-dark: #ff9b6e;
+  --forma-app-action-quiet-dark: #3a1d10;
+  --forma-app-on-action-dark: #1a0b04;
+}
+
+[data-forma-app='cobalt'] {
+  --forma-app-action-light: #1f4fd1;
+  --forma-app-action-hover-light: #183fa8;
+  --forma-app-action-quiet-light: #e5ecfc;
+  --forma-app-on-action-light: #ffffff;
+  --forma-app-action-dark: #7d9dff;
+  --forma-app-action-hover-dark: #9cb5ff;
+  --forma-app-action-quiet-dark: #17213f;
+  --forma-app-on-action-dark: #0a1024;
+}
+
+[data-forma-app='violet'] {
+  --forma-app-action-light: #6b3fc4;
+  --forma-app-action-hover-light: #56319f;
+  --forma-app-action-quiet-light: #efe9fb;
+  --forma-app-on-action-light: #ffffff;
+  --forma-app-action-dark: #b393ff;
+  --forma-app-action-hover-dark: #c7afff;
+  --forma-app-action-quiet-dark: #261b3f;
+  --forma-app-on-action-dark: #140b26;
+}
+
+[data-forma-app='petrole'] {
+  --forma-app-action-light: #0d6b72;
+  --forma-app-action-hover-light: #0a565c;
+  --forma-app-action-quiet-light: #e0f0f1;
+  --forma-app-on-action-light: #ffffff;
+  --forma-app-action-dark: #4fc3c9;
+  --forma-app-action-hover-dark: #78d4d8;
+  --forma-app-action-quiet-dark: #0f2c2e;
+  --forma-app-on-action-dark: #021516;
+}
+
+[data-forma-app='graphite'] {
+  --forma-app-action-light: #2b2b29;
+  --forma-app-action-hover-light: #000000;
+  --forma-app-action-quiet-light: #e6e6e2;
+  --forma-app-on-action-light: #ffffff;
+  --forma-app-action-dark: #ededeb;
+  --forma-app-action-hover-dark: #ffffff;
+  --forma-app-action-quiet-dark: #2a2b2e;
+  --forma-app-on-action-dark: #0c0d0e;
+}
+
+:root,
+[data-forma-theme],
+[data-forma-app] {
+  --forma-color-action: var(--forma-if-dark, var(--forma-app-action-light)) var(--forma-if-light, var(--forma-app-action-dark));
+  --forma-color-action-hover: var(--forma-if-dark, var(--forma-app-action-hover-light)) var(--forma-if-light, var(--forma-app-action-hover-dark));
+  --forma-color-action-quiet: var(--forma-if-dark, var(--forma-app-action-quiet-light)) var(--forma-if-light, var(--forma-app-action-quiet-dark));
+  --forma-color-on-action: var(--forma-if-dark, var(--forma-app-on-action-light)) var(--forma-if-light, var(--forma-app-on-action-dark));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1012,3 +1091,111 @@ dialog.fx-modal::backdrop, dialog.fx-drawer::backdrop { background: var(--forma-
 .fx-toast { border-left-width: 1px; border-radius: var(--forma-radius-surface); }
 .fx-skeleton { border-radius: 6px; }
 .fx-nav__item[aria-current="page"] { color: var(--forma-color-action); font-weight: 600; }
+
+/* =====================================================================
+ *  Forma 2 — instrument de bord.
+ *  Filets plutôt qu'ombres, titres et chiffres en Archivo condensé, une teinte
+ *  par app (data-forma-app). Placé en dernier : précise les formes ci-dessus.
+ * ===================================================================== */
+
+/* Surfaces du navigateur : elles portent aussi le système. */
+.fx-root { accent-color: var(--forma-color-action); caret-color: var(--forma-color-action); scrollbar-color: var(--forma-color-border) transparent; font-optical-sizing: auto; }
+.fx-root ::selection { background: var(--forma-color-action-quiet); color: var(--forma-color-text); }
+.fx-root a { text-underline-offset: 3px; }
+
+/* Typographie d'instrument : titres et lectures en condensé, le texte reste en largeur normale. */
+.fx-title-xl,
+.fx-page-head__title,
+.fx-auth__title,
+.fx-shell__name,
+.fx-modal__title,
+.fx-empty__title { font-family: var(--forma-font-display); font-stretch: var(--forma-font-display-stretch); font-weight: 700; letter-spacing: 0; text-wrap: balance; }
+.fx-page-head__title { font-size: var(--forma-type-2xl-size); line-height: var(--forma-type-2xl-line); letter-spacing: var(--forma-type-2xl-tracking); }
+.fx-title-lg { text-wrap: balance; }
+.fx-shell__name { font-size: 20px; }
+.fx-modal__title { font-size: 22px; }
+.fx-empty__title { font-size: 22px; }
+.fx-num { font-feature-settings: "tnum" 1; }
+
+/* Contrôles : bord à 3:1, angles nets. */
+.fx-input, .fx-select, .fx-textarea, .fx-check { border-color: var(--forma-color-border-control); }
+.fx-switch { box-shadow: inset 0 0 0 1px var(--forma-color-border-control); }
+.fx-switch:checked { box-shadow: none; }
+.fx-btn { border-color: var(--forma-color-border-control); font-weight: 600; }
+.fx-btn--primary, .fx-btn--danger { border-color: transparent; }
+.fx-btn--ghost { border-color: transparent; font-weight: 500; }
+
+/* Badges et pastilles : étiquettes d'instrument, pas des pilules. */
+.fx-badge { height: 22px; padding: 0 8px; border-radius: 3px; font-size: 12px; font-weight: 600; }
+.fx-chip { border-radius: var(--forma-radius-control); }
+.fx-segments { border-radius: var(--forma-radius-control); padding: 2px; }
+.fx-segment { border-radius: 3px; }
+.fx-segment[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--forma-color-border-control); }
+
+/* Navigation : l'élément actif porte la teinte de l'app. */
+.fx-shell .fx-nav__item { border-radius: var(--forma-radius-control); }
+.fx-shell[data-collapsed] .fx-nav__item { width: 48px; }
+.fx-nav__item[aria-current="page"] { background: var(--forma-color-action-quiet); color: var(--forma-color-action); }
+
+/* Coque : un filet sous la barre, le monogramme en teinte d'app. */
+.fx-shell__top { border-bottom: 1px solid var(--forma-color-border); }
+.fx-shell__side { border-right: 1px solid var(--forma-color-border-subtle); }
+.fx-shell__logo { border-radius: var(--forma-radius-control); font-family: var(--forma-font-display); font-stretch: var(--forma-font-display-stretch); font-size: 15px; letter-spacing: 0; }
+.fx-shell__search { border-radius: var(--forma-radius-control); }
+
+/* Cartes : un filet suffit ; l'en-tête est une ligne de relevé. */
+.fx-card { box-shadow: none; }
+.fx-card__head { padding: 12px 16px; border-bottom: 1px solid var(--forma-color-border-subtle); font-size: 13px; font-weight: 650; }
+.fx-card__body { padding: 16px; }
+.fx-modal { border-radius: var(--forma-radius-surface); }
+.fx-menu, .fx-popover, .fx-toast { border-radius: var(--forma-radius-surface); }
+
+/* Tables : en-têtes en libellé d'instrument, chiffres alignés. */
+.fx-table th { font-size: 11.5px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--forma-color-text-faint); border-bottom-color: var(--forma-color-border); }
+.fx-table td { border-bottom-color: var(--forma-color-border-subtle); }
+
+/* Chiffre clé : une lecture, pas une carte. Filet d'encre au-dessus, chiffre condensé. */
+.fx-kpi { gap: 6px; padding-top: 10px; border-top: 2px solid var(--forma-color-text); }
+.fx-kpi__label { font-size: 12.5px; font-weight: 600; color: var(--forma-color-text-muted); }
+.fx-kpi__value { font-family: var(--forma-font-display); font-stretch: var(--forma-font-display-stretch); font-size: var(--forma-type-figure-size); line-height: var(--forma-type-figure-line); font-weight: var(--forma-type-figure-weight); letter-spacing: var(--forma-type-figure-tracking); }
+.fx-kpi__value small { font-size: 0.45em; font-weight: 600; margin-left: 3px; color: var(--forma-color-text-muted); }
+
+/* Relevés : une rangée de lectures séparées par des filets, sans boîte. */
+.fx-readout { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; }
+.fx-readout > * { padding: 0 var(--forma-space-6); }
+.fx-readout > :first-child { padding-left: 0; }
+.fx-readout > * + * { border-left: 1px solid var(--forma-color-border); }
+.fx-readout .fx-kpi { padding-top: 0; border-top: 0; }
+@media (max-width: 1023.98px) {
+  .fx-readout { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--forma-space-6); }
+  .fx-readout > * { padding: 0 var(--forma-space-4); }
+  .fx-readout > :nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+
+/* Panneau héros : l'objet principal de l'app (courbe, file, plan) et sa lecture.
+ * Un filet en teinte d'app au-dessus : le seul endroit où l'app signe l'écran. */
+.fx-hero { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 2.4fr); gap: var(--forma-space-8); padding-top: var(--forma-space-4); border-top: 3px solid var(--forma-color-action); }
+.fx-hero__reading { display: flex; flex-direction: column; gap: var(--forma-space-2); min-width: 0; }
+.fx-hero__label { font-size: 13px; font-weight: 650; color: var(--forma-color-text-muted); }
+.fx-hero__figure { margin: 0; font-family: var(--forma-font-display); font-stretch: var(--forma-font-display-stretch); font-weight: 700; font-size: clamp(48px, 5vw, 72px); line-height: 0.95; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.fx-hero__figure small { font-size: 0.4em; font-weight: 600; margin-left: 4px; color: var(--forma-color-text-muted); }
+.fx-hero__meta { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding-top: var(--forma-space-4); font-size: 13px; color: var(--forma-color-text-muted); }
+.fx-hero__object { min-width: 0; }
+@media (max-width: 1023.98px) { .fx-hero { grid-template-columns: minmax(0, 1fr); gap: var(--forma-space-4); } }
+
+/* Mouvement signature : une lecture qui change s'allume brièvement dans la teinte de l'app. */
+.fx-fresh-value { border-radius: 2px; }
+.fx-fresh-value[data-updated] { animation: fx-reading var(--forma-motion-slow) var(--forma-easing-standard) 2; }
+@keyframes fx-reading { 50% { background: var(--forma-color-action-quiet); color: var(--forma-color-action); } }
+@media (prefers-reduced-motion: reduce) { .fx-fresh-value[data-updated] { animation: none; } }
+
+/* Nouveauté : la teinte de l'app, jamais le rouge réservé aux erreurs. */
+.fx-nav__dot { background: var(--forma-color-action); }
+
+/* Petits écrans : une table défile dans sa carte (sous 1024 px seulement : au-delà, rien ne rogne
+   les menus de ligne ni les contours de focus), des segments défilent sur une ligne. */
+.fx-card:has(> .fx-table) { position: relative; }
+@media (max-width: 1023.98px) { .fx-card:has(> .fx-table) { overflow-x: auto; } }
+.fx-segments { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.fx-segment { flex: none; }
+.fx-page-head__actions { flex-wrap: wrap; min-width: 0; max-width: 100%; }

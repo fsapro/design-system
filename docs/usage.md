@@ -42,7 +42,7 @@ L'infobulle ne contient que du contexte ; une information nécessaire à la déc
 
 `.fx-nav` (`__group`, `__title`, `__item`, `__count`), `.fx-tabs` + `.fx-tab`, `.fx-segments` + `.fx-segment`, `.fx-pagination` + `.fx-page`.
 
-L'item actif utilise l'accent **creux** (`action.quiet`), jamais l'aplat plein.
+L'item actif utilise la teinte d'app **creuse** (`action.quiet`, texte en `action`), jamais l'aplat plein.
 
 ## Données
 
@@ -54,7 +54,7 @@ Un identifiant est en monospace et n'est jamais tronqué. Les colonnes numériqu
 
 `.fx-card` (`__head`, `__body`), `.fx-divider`, `.fx-overlay`, `.fx-modal` (`__title`, `__body`, `__actions`), `.fx-menu` + `.fx-menu__item`, `.fx-toast` (`--danger`, `--warning`).
 
-Élévation : le bord suffit pour une carte (`elevation-1: none`). L'ombre est réservée aux overlays.
+Élévation : un filet suffit pour une carte (`elevation-1: none`), et son en-tête est séparé du corps par un filet discret. L'ombre est réservée aux overlays. Jamais de carte dans une carte.
 
 ## Signature
 
@@ -65,15 +65,19 @@ Deux patterns qui distinguent le système et ne doivent pas être remplacés par
 
 ## Data-viz
 
-Douze teintes catégorielles `--forma-color-viz-cat-1..12`, échelle séquentielle `--forma-color-viz-seq-1..7` en clair, `seq-1..5` inversée en sombre (plus fort = plus clair). Ordre imposé : commencez à `cat-1` et suivez la série, ne piochez pas.
+Douze teintes catégorielles `--forma-color-viz-cat-1..12`, échelle séquentielle `--forma-color-viz-seq-1..7` en clair, `seq-1..5` inversée en sombre (plus fort = plus clair). Ordre imposé : commencez à `cat-1` et suivez la série, ne piochez pas. Le thème ECharts remplace `cat-1` par la teinte de l'app : la série principale d'un graphe a la couleur de l'app. L'échelle séquentielle est une rampe d'encre neutre.
 
 ## Animation
 
 Durées `--forma-motion-fast` (120 ms), `--forma-motion-normal` (200 ms), `--forma-motion-slow` (320 ms) ; courbes `--forma-easing-standard` (entrée, déplacement) et `--forma-easing-exit` (sortie). Elles valent 0 quand `prefers-reduced-motion` est actif : une transition écrite avec ces variables respecte la préférence sans autre code.
 
+**Un seul mouvement signé** : `.fx-fresh-value[data-updated]` signale brièvement une valeur qui vient d'être relevée (fond creux de la teinte d'app, deux pulsations). L'app pose `data-updated` quand la valeur change, le retire puis le repose pour rejouer. Rien si mouvement réduit. Aucune autre animation décorative.
+
 ## Coque d'application et tableaux de bord
 
-Forma est le design system des apps web du lab, ordinateur d'abord : rayons 12 px (surfaces) et 8 px (contrôles), hauteur de contrôle 36 px, bord + ombre légère, thème **clair par défaut** et sombre selon le système ou `data-forma-theme="dark"`. **Un seul accent** pour toutes les apps : d'une app à l'autre, seuls le nom et le monogramme du logo changent. Démonstration complète : [`docs/index.html`](index.html) (servir le dossier, par exemple `python3 -m http.server`, puis ouvrir `/docs/`).
+Forma est le design system des apps web du lab, ordinateur d'abord : direction « instrument de bord », rayons 6 px (surfaces) et 4 px (contrôles), hauteur de contrôle 36 px, filets plutôt qu'ombres, titres et valeurs en Archivo condensé, thème **clair par défaut** et sombre selon le système ou `data-forma-theme="dark"`.
+
+**Une teinte par app** : `<html data-forma-app="cobalt">` choisit la teinte d'action parmi `signal` (orange, par défaut sans attribut), `cobalt`, `violet`, `petrole` et `graphite`. Tout le reste est commun ; d'une app à l'autre changent la teinte, le nom et le monogramme du logo. Teinte et thème se posent sur `<html>` ou sur un sous-arbre, dans n'importe quel ordre d'imbrication. Sous 1024 px, une table défile dans sa carte : un menu de ligne ouvert près du bas de la carte y défile aussi. Démonstration complète : [`docs/index.html`](index.html) (servir le dossier, par exemple `python3 -m http.server`, puis ouvrir `/docs/`).
 
 ### Coque d'application
 
@@ -115,8 +119,11 @@ La version vient de l'app au build ; `fx-shell__version-short` s'affiche quand l
 | Classe | Rôle |
 | --- | --- |
 | `.fx-page-head` (`__title`, `__actions`) | En-tête de contenu : titre, fraîcheur, période. |
-| `.fx-grid` + `.fx-col-3/4/6/8/12` | Grille de tableau de bord. Chiffres clés en haut (4 au plus), graphe principal et états, puis le détail. |
-| `.fx-kpi` (`__label`, `__value`, `__delta--good/--bad`) | Chiffre clé ; la couleur dit si le sens est souhaité, pas la flèche. |
+| `.fx-grid` + `.fx-col-3/4/6/8/12` | Grille de tableau de bord : la lecture principale en haut, le relevé dessous, puis états et détail. |
+| `.fx-hero` (`__reading`, `__label`, `__figure`, `__meta`, `__object`) | **Lecture principale** d'une vue : la valeur qu'on vient lire, en grand et condensée, avec son contexte et son graphe (`__object`). Une seule par vue, sous un filet de la teinte d'app. |
+| `.fx-readout` | **Relevé** : rangée de `.fx-kpi` séparés par des filets verticaux (4 au plus, 2 par ligne sous 1024 px). Remplace la rangée de cartes de chiffres clés. |
+| `.fx-kpi` (`__label`, `__value`, `__delta--good/--bad`) | Chiffre clé, sous un filet d'encre ; la couleur dit si le sens est souhaité, pas la flèche. |
+| `.fx-fresh-value` + `[data-updated]` | Valeur qui vient d'être relevée : se signale brièvement (seul mouvement signé du système). |
 | `.fx-status--ok/--run/--warn/--err/--off` | État d'un appareil ou d'un service, toujours avec son libellé. |
 | `.fx-progress` (`style="--fx-value: 64%"`), `--indeterminate` | Progression ; `role="progressbar"` et `aria-valuenow` côté app. |
 | `.fx-range` | Curseur natif aux couleurs de l'accent. |

@@ -1,7 +1,16 @@
 # Forma by FSA — fondations
 
-Design system des apps web du lab, ordinateur d'abord. Thème **clair par défaut**, sombre dérivé des mêmes tokens sémantiques et appliqué selon le système ou `data-forma-theme`.
-Version 1.0.0. L'ancienne peau Foundation est archivée dans `archive/foundation/`.
+Design system des apps web du lab, ordinateur d'abord : santé, sport, téléchargements, services, maison, notes… Thème **clair par défaut**, sombre dérivé des mêmes tokens sémantiques et appliqué selon le système ou `data-forma-theme`. Les deux thèmes sont soignés à parts égales : on consulte le matin comme le soir.
+Version 2.0.0. L'ancienne peau Foundation est archivée dans `archive/foundation/`.
+
+## Direction : instrument de bord
+
+Forma 2 traite chaque écran comme un **instrument** : on vient y lire une valeur, vérifier un état, régler quelque chose. D'où quatre règles :
+
+1. **La lecture d'abord.** Une vue a une valeur principale (`fx-hero`) lue en grand, en chiffres condensés ; les valeurs secondaires forment un relevé (`fx-readout`), pas une rangée de cartes identiques.
+2. **Des filets, pas des ombres.** Les surfaces se séparent par des filets nets ; l'ombre est réservée à ce qui flotte (menu, fenêtre, tiroir).
+3. **Une teinte par app.** Chaque app porte sa teinte d'action (`data-forma-app`) ; tout le reste — neutres, statuts, formes — est commun. On reconnaît l'app d'un coup d'œil, on reconnaît le lab partout.
+4. **Un seul mouvement signé.** Une valeur qui vient d'être relevée se signale brièvement (`fx-fresh-value`). Rien d'autre ne bouge pour décorer.
 
 ## Principe
 
@@ -14,18 +23,20 @@ Conséquence : changer de thème ou de marque ne duplique aucun composant.
 
 ## Références Pantone
 
-Un code TCX n'est indiqué que pour les hex **exactement** présents dans la palette de référence. Toute valeur ajustée (thème dark, correction de contraste, éclaircissement) est marquée « dérivé de <nom> » et porte `fsa.pantone: null` : elle n'a pas d'équivalent d'impression validé. Une même surface ne doit jamais partager un code avec une autre.
+Forma 2 n'a pas de référence Pantone : ses teintes ont été calibrées à l'écran pour le contraste. Règle conservée pour toute référence future : un code TCX n'est indiqué que pour les hex **exactement** présents dans la palette de référence. Toute valeur ajustée (thème dark, correction de contraste, éclaircissement) est marquée « dérivé de <nom> » et porte `fsa.pantone: null` : elle n'a pas d'équivalent d'impression validé. Une même surface ne doit jamais partager un code avec une autre.
 
 Pour un usage print rigoureux, il faudra faire établir les équivalents CMJN à partir des seuls hex exacts.
 
 ## Couleur — règles
 
-- Un **seul accent** pour toutes les apps. L'**accent** (`color.action`, Directoire Blue `#2D6296`) ne dit qu'une chose : *ceci est actionnable*. Bouton, lien, focus, identifiant cliquable, série active. Jamais décoratif.
-- Un aplat de couleur porte toujours son token d'encre dédié (`on.action`, `on.danger`) — jamais du blanc en dur : en dark les valeurs de statut sont des teintes claires, conçues pour être du texte, pas des fonds.
-- Les **couleurs de statut** ne disent que l'état d'un objet. Elles n'habillent jamais un bouton, sauf action destructive.
-- Les **catégorielles** (12 teintes) ne servent qu'à la data-viz. Aucune ne doit être réutilisée pour un statut ou une action.
+- **Une teinte par app.** L'**accent** (`color.action`) ne dit qu'une chose : *ceci est actionnable*. Bouton, lien, focus, élément actif, série principale d'un graphe. Jamais décoratif. Sa teinte dépend de l'app : `data-forma-app` sur `<html>` (ou un sous-arbre) choisit parmi **signal** (orange, par défaut), **cobalt**, **violet**, **pétrole** et **graphite**. Chaque teinte remplace `action`, `action.hover`, `action.quiet` et `on.action` dans les deux thèmes ; elle est vérifiée en CI contre le fond, la surface, son fond creux et son encre.
+- Une app choisit sa teinte une fois pour toutes ; une vue n'en mélange jamais deux.
+- Les **neutres** sont des gris d'encre légèrement chauds, sans teinte de marque : c'est la teinte d'app qui porte l'identité, pas le fond.
+- Un aplat de couleur porte toujours son token d'encre dédié (`on.action`, `on.danger`) — jamais du blanc en dur : en sombre les valeurs de statut sont des teintes claires, conçues pour être du texte, pas des fonds.
+- Les **couleurs de statut** (succès, attention, critique, information, hors ligne) sont communes à toutes les apps et ne disent que l'état d'un objet. Elles n'habillent jamais un bouton, sauf action destructive.
+- Les **catégorielles** (12 teintes) ne servent qu'à la data-viz. Aucune ne doit être réutilisée pour un statut ou une action. La première série d'un graphe prend la teinte de l'app.
+- L'**échelle séquentielle** est une rampe d'encre neutre : une intensité se lit en valeur, pas en couleur.
 - « Absence de résultat » n'est **jamais** vert. Une absence n'est pas une conformité.
-- Le vert de succès et le teal Lapis (`viz.2`) ne coexistent pas dans un même écran sans forme distinctive.
 
 ## Contrastes vérifiés
 
@@ -33,54 +44,57 @@ Ratios WCAG 2.1 calculés sur les valeurs réelles des deux thèmes. Chaque toke
 
 | Paire | Dark | | Light | |
 | --- | --- | --- | --- | --- |
-| Texte sur fond | 14.80 | AA | 13.47 | AA |
-| Texte sur surface | 12.94 | AA | 14.59 | AA |
-| Texte secondaire sur surface | 7.92 | AA | 7.27 | AA |
-| Texte secondaire sur surface creuse | 6.99 | AA | 6.31 | AA |
-| Métadonnée sur fond | 6.67 | AA | 4.82 | AA |
-| Métadonnée sur surface | 5.83 | AA | 5.22 | AA |
-| Métadonnée sur surface creuse | 5.15 | AA | 4.53 | AA |
-| Action sur fond | 6.04 | AA | 5.88 | AA |
-| Action sur surface | 5.28 | AA | 6.37 | AA |
-| Action sur fond sélectionné | 4.54 | AA | 5.44 | AA |
-| Texte sur aplat d'action | 5.57 | AA | 6.37 | AA |
-| Texte sur aplat destructif | 6.22 | AA | 6.35 | AA |
-| Succès sur surface | 5.80 | AA | 6.02 | AA |
-| Succès sur fond de badge | 4.64 | AA | 4.95 | AA |
-| Attention sur fond de badge | 5.57 | AA | 5.07 | AA |
-| Critique sur fond de badge | 4.54 | AA | 5.11 | AA |
-| Information sur fond de badge | 4.51 | AA | 5.20 | AA |
+| Texte sur fond | 16.59 | AA | 16.87 | AA |
+| Texte sur surface | 15.30 | AA | 18.74 | AA |
+| Texte secondaire sur surface | 8.71 | AA | 8.90 | AA |
+| Texte secondaire sur surface creuse | 7.91 | AA | 7.45 | AA |
+| Métadonnée sur fond | 6.54 | AA | 5.44 | AA |
+| Métadonnée sur surface | 6.03 | AA | 6.04 | AA |
+| Métadonnée sur surface creuse | 5.47 | AA | 5.06 | AA |
+| Action sur fond | 7.66 | AA | 5.11 | AA |
+| Action sur surface | 7.07 | AA | 5.67 | AA |
+| Action sur fond sélectionné | 6.07 | AA | 4.82 | AA |
+| Texte sur aplat d'action | 7.56 | AA | 5.67 | AA |
+| Texte sur aplat destructif | 7.19 | AA | 6.50 | AA |
+| Succès sur surface | 8.02 | AA | 6.38 | AA |
+| Succès sur fond de badge | 6.24 | AA | 5.21 | AA |
+| Attention sur fond de badge | 6.91 | AA | 4.86 | AA |
+| Critique sur fond de badge | 5.41 | AA | 5.14 | AA |
+| Information sur fond de badge | 6.27 | AA | 5.26 | AA |
 
 **Texte** : cible **AA (4,5:1)** sur tous les fonds, métadonnées comprises — aucune exception. Vérification automatisée en CI.
 
-**Bords non-texte** (séparations structurelles, bordures) : seuil assumé **1,3:1**, inférieur au 3:1 exigé par WCAG 2.1 pour les éléments non-texte. Ce seuil non-standard a été retenu pour préserver la légèreté visuelle du système. Le rapport se justifie par le contraste suffisant dans les cas réels (bord structurel sur une surface, jamais centre d'attention).
+**Bords non-texte** : deux niveaux. Les **contours de contrôle** (champ, case, bouton secondaire : `border.control`) atteignent **3:1** contre la surface et le fond, comme l'exige WCAG 2.1 pour un élément d'interface. Les **filets structurels** (séparations de cartes et de tables : `border`, `border.subtle`) gardent un seuil assumé de **1,3:1** : ils structurent sans jamais porter seuls une information. Tout vérifié en CI, teintes d'app comprises.
 
 ## Typographie
 
-Appariement **T2** : une seule superfamille, proportions partagées entre texte et identifiants — déterminant pour des tables où chaque ligne porte une référence contractuelle.
-
-- `font.sans` — IBM Plex Sans : interface, titres, texte courant.
+- `font.display` — **Archivo** en largeur condensée (`font.display-stretch` : 75 %) : titres de vue, valeur principale, chiffres clés. C'est la voix « instrument » : compacte, lisible de loin.
+- `font.sans` — Archivo en largeur normale : interface, texte courant.
+- `font.num` — Archivo, chiffres tabulaires (`.fx-num`) : valeurs chiffrées, colonnes de table.
 - `font.mono` — IBM Plex Mono : tout identifiant, version, horodatage, clé technique. Jamais tronqué.
-- `font.num` — IBM Plex Sans, chiffres tabulaires (`.fx-num`) : valeurs chiffrées, chiffres clés, colonnes de table.
 
-- `type.2xl` — 31px / 1.15 / 600 — Titre de vue principale.
-- `type.xl` — 25px / 1.2 / 600 — Titre d'écran.
-- `type.lg` — 20px / 1.25 / 600 — Titre de section.
+Archivo est une police variable libre (OFL) avec un axe de largeur (62–125) : une seule famille couvre le titrage condensé et le texte. À charger par l'app (Google Fonts ou fichiers auto-hébergés) ; sans elle, la pile retombe sur la police système.
+
+- `type.figure` — 44px / 1 / 700, condensé — Valeur principale.
+- `type.2xl` — 40px / 1.05 / 700, condensé — Titre de vue.
+- `type.xl` — 30px / 1.1 / 700, condensé — Titre d'écran, de fenêtre.
+- `type.lg` — 19px / 1.25 / 650 — Titre de section.
 - `type.base` — 15px / 1.5 / 400 — Texte courant.
 - `type.sm` — 13px / 1.4 / 400 — Libellé, tableau dense.
-- `type.xs` — 11.5px / 1.45 / 400 — Métadonnée.
-- `type.mono` — 13px / 1.5 / 400 — Identifiant contractuel.
+- `type.xs` — 12px / 1.45 / 400 — Métadonnée.
+- `type.mono` — 13px / 1.5 / 400 — Identifiant.
 
-Minimum absolu : 11,5 px, réservé aux métadonnées.
+Minimum absolu : 12 px, réservé aux métadonnées. Les en-têtes de table sont en capitales espacées (11,5 px, seule exception, en `text.faint`, qui reste AA).
 
 ## Espace, formes, élévation
 
 - Base **4 px** : 4px · 8px · 12px · 16px · 24px · 32px · 48px.
-- Rayons : contrôles **8 px**, surfaces **12 px**, pastilles **999 px**.
+- Rayons : contrôles **4 px**, surfaces **6 px**, pastilles **999 px** (avatars, points d'état). Des angles francs : un instrument, pas un jouet.
 - Hauteur de contrôle : **36 px** ; densité moyenne, contenu limité à 1440 px.
-- Élévation : **bord 1 px + ombre légère** sur les cartes (`elevation.1`), ombre moyenne pour menus et panneaux (`elevation.2`), forte pour fenêtres et tiroirs (`elevation.3`). En sombre, les bords sont renforcés (1,85:1) pour que les cartes restent lisibles sur un fond très sombre.
+- Élévation : **aucune ombre** sur les cartes (`elevation.1: none`) ; un filet de 1 px les sépare du fond. Ombre moyenne pour menus et panneaux (`elevation.2`), forte pour fenêtres et tiroirs (`elevation.3`).
+- Contours de contrôle : `border.control`, plus marqué que les filets (3:1), pour qu'un champ se repère sans hésiter.
 - Animation : `motion.fast` 120 ms, `motion.normal` 200 ms, `motion.slow` 320 ms ; nulles si mouvement réduit.
-- Largeurs : 1280 px et plus, menu ouvert ; 1024 à 1279 px, menu réduit ; sous 1024 px, menu en tiroir et une colonne.
+- Largeurs : 1280 px et plus, menu ouvert ; 1024 à 1279 px, menu réduit ; sous 1024 px, menu en tiroir et une colonne. Rien ne déborde horizontalement à 390 px (les tables défilent dans leur carte).
 
 ## Iconographie
 
@@ -95,11 +109,14 @@ Deux patterns hérités, toujours disponibles pour les écrans qui affichent des
 
 ## Décisions écartées
 
-- **Peau Foundation** (dense, sombre par défaut, angles francs) — peau par défaut jusqu'à la v0.5.0, remplacée en v1.0.0 par le design system du lab (décision D9). Archivée dans `archive/foundation/`.
+- **Un seul accent pour toutes les apps** (Directoire Blue `#2D6296`, v1.x) — remplacé en v2.0.0 par une teinte par app : un accent unique rendait toutes les apps interchangeables (critique impeccable, décembre 2026).
+- **Bord + ombre légère sur les cartes** (v1.x) — remplacé par les filets : l'ombre douce généralisée était la marque d'un tableau de bord générique.
+- **Direction « lumière chaude »** — écartée : elle ancrait l'identité sur la domotique, alors que Forma sert toutes les apps du lab.
+- **IBM Plex Sans** (texte et chiffres, v1.x) — remplacée par Archivo pour disposer d'un titrage condensé dans la même famille. Plex Mono reste pour les identifiants.
+- **Peau Foundation** (dense, sombre par défaut, angles francs) — peau par défaut jusqu'à la v0.5.0, remplacée en v1.0.0 (décision D9). Archivée dans `archive/foundation/`.
 - **Peau Atelier** (neutres chauds, teal minéral) — archivée dans les sources.
 - **Skin C** — calque d'un système tiers, jamais repris comme fondation.
 - **Stack Sans / Stack Sans Notch** — licence OFL compatible, mais police de marque d'un tiers : écartée pour éviter un système lu comme un dérivé.
-- **Accents alternatifs** (Lapis, Vibrant Orange, Kiwi Colada, Cattleya Orchid, Indigo, Cuivre…) — benchmarkés puis écartés au profit de Directoire Blue. Voir `Bench couleur.dc.html`.
 
 ## Fichiers
 

@@ -1,26 +1,29 @@
 # Forma by FSA
 
-Le design system des apps web du lab : des tableaux de bord pour consulter et régler ce qui tourne à la maison, sur l'ordinateur d'abord. Une source de vérité (`tokens/forma.tokens.json`, format DTCG), un fichier CSS, un petit script de comportements, un thème de graphes ECharts ; aucune dépendance et aucun build côté consommateur.
+Le design system des apps web du lab : des écrans pour lire une valeur, vérifier un état et régler ce qui tourne (santé, sport, téléchargements, services, maison…), sur l'ordinateur d'abord. Direction Forma 2 : **instrument de bord**. Une source de vérité (`tokens/forma.tokens.json`, format DTCG), un fichier CSS, un petit script de comportements, un thème de graphes ECharts ; aucune dépendance et aucun build côté consommateur.
 
-- **Thème :** clair par défaut, sombre selon le système, bascule mémorisée. Un seul accent pour toutes les apps.
-- **Accessibilité :** toutes les paires de texte atteignent le niveau AA (4,5:1), vérifié automatiquement en CI dans les deux thèmes. Les bords structurels maintiennent un seuil de 1,3:1 pour préserver la légèreté visuelle.
+- **Thème :** clair par défaut, sombre selon le système, bascule mémorisée. Les deux soignés à parts égales.
+- **Une teinte par app :** `data-forma-app="signal|cobalt|violet|petrole|graphite"` choisit la teinte d'action ; neutres, statuts et formes sont communs.
+- **Accessibilité :** toutes les paires de texte atteignent AA (4,5:1) et les contours de contrôle 3:1, vérifié en CI dans les deux thèmes et pour chaque teinte d'app. Les filets structurels gardent un seuil assumé de 1,3:1.
 - **Stacks :** HTML nu, React, Vue, Astro… c'est du CSS, des variables et un script sans dépendance.
 - **Référence visuelle :** page « Forma Lab » de l'atelier visuel ; démonstration rendue par le paquet lui-même : [`docs/index.html`](docs/index.html) (servir le dossier, par exemple `python3 -m http.server`).
 
-Depuis la `v1.0.0`, Forma est ce système unique. L'ancienne peau Foundation est archivée dans [`archive/foundation/`](archive/foundation/README.md) : une app qui l'utilise reste épinglée sur `v0.5.0` ou `v0.4.0` et migre au cas par cas.
+La `v2.0.0` change l'identité (teintes d'app, Archivo, filets, angles francs) : une app épinglée sur `v1.x` n'est pas touchée et migre quand elle veut, voir [`CHANGELOG.md`](CHANGELOG.md). Depuis la `v1.0.0`, Forma est ce système unique. L'ancienne peau Foundation est archivée dans [`archive/foundation/`](archive/foundation/README.md) : une app qui l'utilise reste épinglée sur `v0.5.0` ou `v0.4.0` et migre au cas par cas.
 
 ## Installation
 
 ```bash
-npm install github:fsapro/design-system#v1.0.0
+npm install github:fsapro/design-system#v2.0.0
 ```
 
 **Sans bundler** : copiez `dist/forma.css` et `dist/forma.js` dans vos assets.
 
 ```html
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-forma-app="cobalt">
 <head>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/assets/forma.css">
   <script src="/assets/forma.js"></script>  <!-- dans <head>, sans defer : thème appliqué avant l'affichage -->
 </head>
@@ -36,6 +39,10 @@ npm install github:fsapro/design-system#v1.0.0
 import "@fsapro/forma/css";
 import "@fsapro/forma/forma.js"; // côté navigateur uniquement
 ```
+
+Polices : Archivo (variable, axe de largeur) et IBM Plex Mono, libres (OFL). Le lien Google Fonts ci-dessus est le plus simple ; une app peut aussi auto-héberger les fichiers. Sans elles, la pile retombe sur la police système.
+
+Teinte : `data-forma-app` sur `<html>` (ou un sous-arbre) ; sans attribut, `signal` (orange). Les graphes reprennent la teinte posée sur `<html>` ; dans un sous-arbre d'une autre teinte, passez-la explicitement : `formaTheme({ app: "cobalt" })`.
 
 Thème : sans attribut, il suit `prefers-color-scheme` ; `data-forma-theme="dark"` ou `"light"` le force, sur `<html>` ou sur un sous-arbre. Un bouton `data-fx-theme-toggle` bascule et mémorise.
 
@@ -57,7 +64,8 @@ chart.setOption(charts.trendTarget({ points, average, target: [77, 78], unit: "k
 ```js
 import tokens, { cssVar, version } from "@fsapro/forma";
 
-tokens["theme.light.color.action"]; // "#2d6296"
+tokens["theme.light.color.action"];            // "#bb3909" (teinte signal)
+tokens["app.cobalt.light.color.action"];       // "#1f4fd1"
 cssVar("color.action");             // "var(--forma-color-action)"
 ```
 

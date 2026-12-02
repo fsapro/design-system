@@ -23,9 +23,18 @@ function detect(opts = {}) {
   return typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-/** Couleurs du thème demandé ({ theme: "light" | "dark" }) ; par défaut celui de la page. */
+/** Teinte de l'app : opts.app, sinon data-forma-app sur <html>, sinon la teinte par défaut. */
+function detectApp(opts = {}) {
+  if (opts.app) return opts.app;
+  const doc = typeof document !== "undefined" ? document.documentElement : null;
+  return doc && doc.getAttribute("data-forma-app");
+}
+
+/** Couleurs du thème demandé ({ theme: "light" | "dark", app: "cobalt" … }) ; par défaut celles de la page. */
 export function formaPalette(opts = {}) {
-  return PALETTES[detect(opts || {})];
+  const theme = detect(opts || {});
+  const app = PALETTES.apps[detectApp(opts || {})];
+  return app ? { ...PALETTES[theme], ...app[theme] } : PALETTES[theme];
 }
 
 /* ---------- Formats français ---------- */
@@ -59,6 +68,28 @@ function tooltipFormatter(p, unit, digits) {
 
 /* ---------- Thème ---------- */
 
+/** Écart perceptif ΔE (CIE76) entre deux hex : sert à écarter les séries trop proches de la teinte d'app. */
+function deltaE(a, b) {
+  const lab = (h) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => {
+      const c = parseInt(h.slice(i, i + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+    const x = f((r * 0.4124 + g * 0.3576 + bl * 0.1805) / 0.95047);
+    const y = f(r * 0.2126 + g * 0.7152 + bl * 0.0722);
+    const z = f((r * 0.0193 + g * 0.1192 + bl * 0.9505) / 1.08883);
+    return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+  };
+  const [p, q] = [lab(a), lab(b)];
+  return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+}
+
+/** Série de couleurs : la teinte d'app d'abord, puis les catégorielles assez distinctes d'elle (ΔE ≥ 25). */
+export function seriesColors(c) {
+  return [c.action, ...c.categorical.slice(1).filter((h) => deltaE(c.action, h) >= 25)];
+}
+
 /** Objet de thème à passer à echarts.registerTheme(). */
 export function formaTheme(opts = {}) {
   const c = formaPalette(opts);
@@ -71,7 +102,7 @@ export function formaTheme(opts = {}) {
     nameTextStyle: { color: c.faint, fontSize: 11 },
   };
   return {
-    color: c.categorical,
+    color: seriesColors(c), // la première série porte la teinte de l'app, aucune autre ne s'y confond
     backgroundColor: "transparent",
     textStyle: { fontFamily: c.font, color: c.text },
     title: { textStyle: { color: c.text, fontWeight: 600, fontSize: 15 }, subtextStyle: { color: c.faint } },

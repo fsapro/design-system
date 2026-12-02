@@ -29,7 +29,7 @@ ${lines.join("\n")}
 
 **Texte** : cible **AA (4,5:1)** sur tous les fonds, métadonnées comprises — aucune exception. Vérification automatisée en CI.
 
-**Bords non-texte** (séparations structurelles, bordures) : seuil assumé **1,3:1**, inférieur au 3:1 exigé par WCAG 2.1 pour les éléments non-texte. Ce seuil non-standard a été retenu pour préserver la légèreté visuelle du système. Le rapport se justifie par le contraste suffisant dans les cas réels (bord structurel sur une surface, jamais centre d'attention).
+**Bords non-texte** : deux niveaux. Les **contours de contrôle** (champ, case, bouton secondaire : \`border.control\`) atteignent **3:1** contre la surface et le fond, comme l'exige WCAG 2.1 pour un élément d'interface. Les **filets structurels** (séparations de cartes et de tables : \`border\`, \`border.subtle\`) gardent un seuil assumé de **1,3:1** : ils structurent sans jamais porter seuls une information. Tout vérifié en CI, teintes d'app comprises.
 `;
 
 const newContent = contentBefore + newSection + contentAfter;

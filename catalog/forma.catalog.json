@@ -1,7 +1,7 @@
 {
   "$comment": "Inventaire de Forma, lu par les agents avant de créer une pièce d'interface. Vérifié en CI par build/check-catalog.mjs : toute classe .fx-* de src/components.css doit y figurer, et toute classe citée doit exister.",
   "name": "@fsapro/forma",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "statuses": {
     "stable": "Livré dans le paquet, utilisable tel quel.",
     "essai": "Décidé ou en cours d'essai dans l'atelier visuel, pas encore livré. Ne pas réimplémenter dans un projet : attendre la version, ou proposer de l'accélérer.",
@@ -10,7 +10,7 @@
   },
   "decisions": [
     { "id": "D-charts-engine", "date": "2026-11-22", "summary": "Moteur de graphes unique : Apache ECharts, thème généré depuis les tokens. Vega-Lite seulement pour de l'analyse hors des apps, jamais dans la même app." },
-    { "id": "D-single-accent", "date": "2026-11-22", "summary": "Un seul accent pour toutes les apps ; d'une app à l'autre, seuls le nom et le monogramme changent." },
+    { "id": "D-app-hue", "date": "2026-12-02", "summary": "Forma 2 : une teinte par app (data-forma-app = signal, cobalt, violet, petrole, graphite), qui remplace la teinte d'action dans les deux thèmes. Les couleurs d'état restent communes. Remplace D-single-accent." }, { "id": "D-instrument", "date": "2026-12-02", "summary": "Forma 2 : direction « instrument de bord ». Filets plutôt qu'ombres, Archivo (titres et chiffres en condensé), un objet héros par app plutôt qu'une rangée de chiffres clés en cartes." },
     { "id": "D-google-only", "date": "2026-11-22", "summary": "Connexion Google seule ; la double authentification est celle du compte Google. Forma fournit les écrans, pas l'authentification." },
     { "id": "D-lab-is-forma", "date": "2026-11-22", "summary": "Forma 1.0.0 = le design system du lab (ex-peau Lab), qui remplace Foundation. Foundation archivée ; les apps qui l'utilisent restent sur v0.4.0 ou v0.5.0 et migrent au cas par cas." }
   ],
@@ -59,6 +59,9 @@
     { "id": "composant/indicateur-etat", "kind": "component", "status": "stable", "summary": "État d'un appareil, d'un service ou d'un traitement : en ligne, en cours (pulsation), dégradé, en erreur, hors ligne (point creux). Toujours avec son libellé.", "classes": [ "fx-status", "fx-status--ok", "fx-status--run", "fx-status--warn", "fx-status--err", "fx-status--off" ], "docs": "docs/usage.md#coque-dapplication-et-tableaux-de-bord" },
     { "id": "composant/progression", "kind": "component", "status": "stable", "summary": "Barre de progression déterminée (style=\"--fx-value: 64%\") ou indéterminée.", "classes": [ "fx-progress", "fx-progress--indeterminate" ], "docs": "docs/usage.md#coque-dapplication-et-tableaux-de-bord" },
     { "id": "composant/curseur", "kind": "component", "status": "stable", "summary": "Curseur natif aux couleurs de l'accent (luminosité, sensibilité).", "classes": [ "fx-range" ], "docs": "docs/usage.md#coque-dapplication-et-tableaux-de-bord" },
+    { "id": "composant/heros", "kind": "component", "status": "stable", "summary": "Panneau héros : l'objet principal de l'app (courbe, file, plan) et sa lecture en grand ; filet en teinte d'app au-dessus. Un par écran d'accueil.", "classes": [ "fx-hero", "fx-hero__reading", "fx-hero__label", "fx-hero__figure", "fx-hero__meta", "fx-hero__object" ], "docs": "docs/usage.md#coque-dapplication-et-tableaux-de-bord" },
+    { "id": "composant/releves", "kind": "component", "status": "stable", "summary": "Rangée de lectures (fx-kpi) séparées par des filets, sans carte ; 4 au plus, 2 par ligne sous 1024 px.", "classes": [ "fx-readout" ], "docs": "docs/usage.md#coque-dapplication-et-tableaux-de-bord" },
+    { "id": "comportement/lecture-actualisee", "kind": "component", "status": "stable", "summary": "Mouvement signature : une valeur qui vient de changer s'allume brièvement dans la teinte de l'app (l'app pose data-updated). Nul si mouvement réduit.", "classes": [ "fx-fresh-value" ], "docs": "docs/usage.md#coque-dapplication-et-tableaux-de-bord" },
     { "id": "composant/chiffre-cle", "kind": "component", "status": "stable", "summary": "Chiffre clé, libellé et variation colorée selon le sens souhaité ; 4 par ligne au plus.", "classes": [ "fx-kpi", "fx-kpi__label", "fx-kpi__value", "fx-kpi__delta", "fx-kpi__delta--good", "fx-kpi__delta--bad" ], "docs": "docs/usage.md#coque-dapplication-et-tableaux-de-bord" },
     { "id": "composant/fraicheur", "kind": "component", "status": "stable", "summary": "« Mis à jour il y a 2 min » et bouton actualiser ; aria-busy pendant l'actualisation. Tout ce qui vient d'un service l'affiche.", "classes": [ "fx-fresh" ], "docs": "docs/usage.md#coque-dapplication-et-tableaux-de-bord" },
     { "id": "composant/notifications", "kind": "component", "status": "stable", "summary": "Panneau flottant et liste de notifications, non lues marquées d'un point.", "classes": [ "fx-popover", "fx-notif", "fx-notif--unread", "fx-notif__meta" ], "docs": "docs/usage.md#coque-dapplication-et-tableaux-de-bord" },

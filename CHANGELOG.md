@@ -8,6 +8,31 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versionnage s
 
 ## [Non publié]
 
+## [2.0.0] — 2026-12-02
+
+Forma 2, direction « instrument de bord » (avenant PRD v1.4, décision D10). **Version majeure** : une app sur `v1.x` n'est pas touchée tant qu'elle garde son tag.
+
+### Modifié (rupture)
+- **Une teinte par app** remplace « un seul accent » : `data-forma-app="signal|cobalt|violet|petrole|graphite"` remplace `action`, `action.hover`, `action.quiet` et `on.action` dans les deux thèmes. Sans attribut : `signal` (orange `#bb3909` en clair, `#ff7d45` en sombre). L'ancien bleu Directoire `#2d6296` disparaît.
+- **Neutres** : gris d'encre (fond clair `#f3f3f1`, sombre `#0c0d0e`), texte, bords et statuts recalibrés.
+- **Typographie** : Archivo remplace IBM Plex Sans (texte et chiffres) ; titres de vue, de fenêtre, d'écran vide et valeurs en Archivo condensé (`font-stretch: 75%`). Nouvelle échelle (`type.2xl` 40 px, `type.xl` 30 px, `type.lg` 19 px, `type.xs` 12 px). L'app doit charger Archivo (voir README).
+- **Formes** : rayons 4 px (contrôles) et 6 px (surfaces) au lieu de 8 / 12 ; badges à angles francs ; cartes sans ombre (`elevation.1: none`), séparées par des filets ; en-têtes de table en capitales espacées.
+- **Chiffre clé** `.fx-kpi` : sous un filet d'encre, valeur en `type.figure`.
+- **Échelle séquentielle** : rampe d'encre neutre au lieu d'une rampe teintée.
+- **Valeur lue des variables d'action** : `getComputedStyle(el).getPropertyValue('--forma-color-action')` (et `-hover`, `-quiet`, `on-action`) renvoie désormais la couleur entourée d'espaces. `color`, `background` et `color-mix()` n'en sont pas affectés ; un code qui compare la chaîne ou lui accole un suffixe doit faire `.trim()`, ou lire `@fsapro/forma` (tokens JS).
+- **Thème ECharts** : la première série et l'action suivent la teinte de l'app (`formaTheme({ app })` ou `<html data-forma-app>`) ; les catégorielles trop proches de la teinte (ΔE < 25) sont retirées de la série de couleurs.
+
+### Ajouté
+- Tokens `color.app.*`, `color.theme.*.border.control` (contours de contrôle à 3:1), `font.display`, `font.display-stretch`, `typography.figure`.
+- Classes `fx-hero` (lecture principale), `fx-readout` (relevé de chiffres clés), `fx-fresh-value[data-updated]` (seul mouvement signé).
+- Habillage des surfaces du navigateur : `accent-color`, curseur, sélection, barres de défilement.
+- Contrôle de contraste étendu : `border.control` et chaque teinte d'app dans les deux thèmes (90 paires).
+
+### Corrigé
+- Démonstration sans débordement horizontal à 390 px : sous 1024 px, une carte qui contient une table défile horizontalement ; elle sert d'ancre aux libellés masqués ; segments et actions d'en-tête de page ne débordent plus.
+- Teinte d'app et thème s'imbriquent dans n'importe quel ordre (app sur `<html>` et thème sur un sous-arbre, ou l'inverse) : l'action est recalculée sur chaque élément qui porte `data-forma-theme` ou `data-forma-app`, d'après le thème et l'app les plus proches.
+- Démonstration : glyphes unicode remplacés par des icônes SVG (jetons, pagination) ; compteurs et pagination cohérents.
+
 ## [1.0.0] — 2026-11-22
 
 Forma devient le design system des apps web du lab : l'ex-peau Lab remplace Foundation (décision D9, PRD v1.3). **Version majeure** : une app sur `v0.4.0` ou `v0.5.0` n'est pas touchée tant qu'elle garde son tag, et migre au cas par cas.
